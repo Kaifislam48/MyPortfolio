@@ -84,8 +84,8 @@ function TypingHeadline({ words }: { words: string[] }) {
   return <span className="text-neon">{text}<span className="animate-pulse">|</span></span>;
 }
 
-const springCard = { type: "spring" as const, stiffness: 720, damping: 30, mass: 0.5 };
-const hoverCardFlex = { y: -6, scale: 1.022, rotateZ: -0.25, transition: springCard };
+const springCard = { type: "spring" as const, stiffness: 820, damping: 28, mass: 0.45 };
+const hoverCardFlex = undefined;
 const hoverPanelLift = { y: -4, transition: springCard };
 
 const AI_STACK_ICONS: Record<
@@ -173,18 +173,43 @@ export default function PortfolioShell() {
     .filter((project) => (view === "ai" ? project.type === "ai" : true))
     .sort((a, b) => Number(b.type === view) - Number(a.type === view));
 
+  const activeTiltCardRef = useRef<HTMLElement | null>(null);
+
+  const resetCardTilt = (card: HTMLElement | null) => {
+    if (!card) return;
+    card.style.setProperty("--tilt-x", "0deg");
+    card.style.setProperty("--tilt-y", "0deg");
+  };
+
   const handleSpotlightMove = (e: React.MouseEvent<HTMLElement>) => {
     const card = (e.target as HTMLElement | null)?.closest(".spotlight-card") as HTMLElement | null;
+    if (activeTiltCardRef.current && activeTiltCardRef.current !== card) {
+      resetCardTilt(activeTiltCardRef.current);
+    }
+    activeTiltCardRef.current = card;
     if (!card) return;
+
     const rect = card.getBoundingClientRect();
-    card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
-    card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const px = x / rect.width - 0.5;
+    const py = y / rect.height - 0.5;
+    card.style.setProperty("--mouse-x", `${x}px`);
+    card.style.setProperty("--mouse-y", `${y}px`);
+    card.style.setProperty("--tilt-x", `${(-py * 10).toFixed(2)}deg`);
+    card.style.setProperty("--tilt-y", `${(px * 12).toFixed(2)}deg`);
+  };
+
+  const handleSpotlightLeave = () => {
+    resetCardTilt(activeTiltCardRef.current);
+    activeTiltCardRef.current = null;
   };
 
   return (
     <main
       ref={containerRef}
       onMouseMove={handleSpotlightMove}
+      onMouseLeave={handleSpotlightLeave}
       className="relative overflow-x-clip bg-hero-gradient text-white"
     >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_55%_at_50%_-5%,rgba(56,224,245,0.06),transparent_58%)]" />
