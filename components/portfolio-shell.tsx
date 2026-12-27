@@ -133,8 +133,30 @@ export default function PortfolioShell() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [flippedTool, setFlippedTool] = useState<string | null>(null);
   const [activeSkill, setActiveSkill] = useState<{ name: string; category: string; x: number; y: number } | null>(null);
+  const [activeSection, setActiveSection] = useState<string>("about");
+  const [scrollPercent, setScrollPercent] = useState<number>(0);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const ids = ["about", "skills", "projects", "experience", "contact"];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveSection(visible[0].target.id);
+        }
+      },
+      { rootMargin: "-25% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const onShortcut = (e: KeyboardEvent) => {
@@ -171,7 +193,10 @@ export default function PortfolioShell() {
 
   useEffect(() => {
     const onScroll = () => {
-      setShowTop(window.scrollY > 420);
+      const y = window.scrollY;
+      setShowTop(y > 420);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollPercent(maxScroll > 0 ? Math.min(100, Math.round((y / maxScroll) * 100)) : 0);
       setActiveSkill(null);
     };
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -301,12 +326,31 @@ export default function PortfolioShell() {
           <a href="#" className="gradient-text text-sm font-bold tracking-wide">
             {personalInfo.name}
           </a>
-          <div className="hidden items-center gap-6 text-xs font-medium text-white/70 md:flex">
-            <a href="#about" className="link-animated transition-colors hover:text-white">About</a>
-            <a href="#skills" className="link-animated transition-colors hover:text-white">Skills</a>
-            <a href="#projects" className="link-animated transition-colors hover:text-white">Projects</a>
-            <a href="#experience" className="link-animated transition-colors hover:text-white">Experience</a>
-            <a href="#contact" className="link-animated transition-colors hover:text-white">Contact</a>
+          <div className="hidden items-center gap-1.5 text-xs font-medium text-white/70 md:flex">
+            {[
+              { id: "about", label: "About" },
+              { id: "skills", label: "Skills" },
+              { id: "projects", label: "Projects" },
+              { id: "experience", label: "Experience" },
+              { id: "contact", label: "Contact" }
+            ].map((nav) => {
+              const isCurrent = activeSection === nav.id;
+              return (
+                <a
+                  key={nav.id}
+                  href={`#${nav.id}`}
+                  className={cn(
+                    "rounded-full px-3 py-1.5 transition-all duration-150",
+                    isCurrent
+                      ? "bg-[var(--color-glow-primary)] font-semibold"
+                      : "hover:text-white"
+                  )}
+                  style={isCurrent ? { color: "var(--color-accent-primary)" } : undefined}
+                >
+                  {nav.label}
+                </a>
+              );
+            })}
           </div>
           <div className="flex items-center gap-2">
             <button
@@ -1044,11 +1088,32 @@ export default function PortfolioShell() {
             exit={{ opacity: 0, y: 12, scale: 0.9 }}
             transition={{ duration: 0.2 }}
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            aria-label="Back to top"
-            className="glass-nav fixed bottom-6 left-6 z-50 flex h-11 w-11 items-center justify-center rounded-full shadow-glow-theme transition-transform duration-150 hover:scale-110"
+            aria-label={`Back to top (${scrollPercent}% read)`}
+            className="glass-nav fixed bottom-6 left-6 z-50 flex h-12 w-12 items-center justify-center rounded-full shadow-glow-theme transition-transform duration-150 hover:scale-110"
             style={{ color: "var(--color-accent-primary)" }}
           >
-            <ArrowUp size={18} />
+            <svg className="pointer-events-none absolute inset-0 h-12 w-12 -rotate-90" viewBox="0 0 48 48">
+              <circle
+                cx="24"
+                cy="24"
+                r="20"
+                fill="none"
+                stroke="var(--color-border-subtle)"
+                strokeWidth="2.5"
+              />
+              <circle
+                cx="24"
+                cy="24"
+                r="20"
+                fill="none"
+                stroke="var(--color-accent-primary)"
+                strokeWidth="2.5"
+                strokeLinecap="round"
+                strokeDasharray={125.66}
+                strokeDashoffset={125.66 - (125.66 * scrollPercent) / 100}
+              />
+            </svg>
+            <ArrowUp size={16} />
           </motion.button>
         ) : null}
       </AnimatePresence>
