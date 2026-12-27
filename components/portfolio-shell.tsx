@@ -270,7 +270,7 @@ export default function PortfolioShell() {
                   width={320}
                   height={320}
                   priority
-                  className="h-[320px] w-[320px] rounded-full object-cover"
+                  className="h-[320px] w-[320px] rounded-full object-cover object-top"
                 />
               </div>
             </motion.div>
