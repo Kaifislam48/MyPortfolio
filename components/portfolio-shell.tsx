@@ -38,6 +38,7 @@ import {
   SquareTerminal,
   Video,
   Wand,
+  X,
   Zap
 } from "lucide-react";
 import { useEffect, useLayoutEffect, useRef, useState, type ComponentType } from "react";
@@ -56,6 +57,7 @@ import {
 } from "@/constants/data";
 import { cn } from "@/utils/cn";
 import { AI_TOOL_DETAILS } from "@/constants/tool-details";
+import { SKILL_INSIGHTS } from "@/constants/skill-insights";
 import IntroScreen from "./intro-screen";
 
 function TypingHeadline({ words }: { words: string[] }) {
@@ -129,6 +131,7 @@ export default function PortfolioShell() {
   const [projectFilter, setProjectFilter] = useState<"all" | "ai" | "software">("all");
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [flippedTool, setFlippedTool] = useState<string | null>(null);
+  const [activeSkill, setActiveSkill] = useState<{ name: string; category: string } | null>(null);
   const [showTop, setShowTop] = useState(false);
   const containerRef = useRef<HTMLElement>(null);
 
@@ -412,8 +415,11 @@ export default function PortfolioShell() {
           whileHover={hoverPanelLift}
           className="glass-card mt-10 scroll-mt-24 rounded-3xl p-6 transition-all duration-300"
         >
-          <div className="mb-6 flex items-center justify-between gap-4">
-            <h2 className="text-2xl font-bold"><span className="gradient-text">Skills</span></h2>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <h2 className="text-2xl font-bold"><span className="gradient-text">Skills</span></h2>
+              <p className="mt-1 text-xs text-white/60">Hover or click any skill to see how it solves real-world problems.</p>
+            </div>
             <p className="rounded-full border border-[var(--color-accent-primary)]/20 bg-[var(--color-accent-primary)]/10 px-3 py-1 text-xs uppercase tracking-wider" style={{ color: 'var(--color-accent-primary)' }}>{activeProfile.focusLabel}</p>
           </div>
           <div className="grid gap-4 md:grid-cols-2">
@@ -429,18 +435,93 @@ export default function PortfolioShell() {
               >
                 <p className="mb-3 text-sm font-semibold uppercase tracking-wider" style={{ color: 'var(--color-accent-primary)' }}>{group.category}</p>
                 <div className="flex flex-wrap gap-2">
-                  {group.items.map((item) => (
-                    <span
-                      key={item}
-                      className="rounded-full border border-white/15 bg-white/[0.06] px-3 py-1.5 text-xs text-white/85 transition-all duration-300 hover:scale-105 hover:border-[var(--color-accent-primary)]/45 hover:bg-[var(--color-accent-primary)]/10 hover:text-white"
-                    >
-                      {item}
-                    </span>
-                  ))}
+                  {group.items.map((item) => {
+                    const isActive = activeSkill?.name === item;
+                    return (
+                      <button
+                        key={item}
+                        type="button"
+                        onMouseEnter={() => setActiveSkill({ name: item, category: group.category })}
+                        onClick={() =>
+                          setActiveSkill((curr) => (curr?.name === item ? null : { name: item, category: group.category }))
+                        }
+                        className={cn(
+                          "rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-150 hover:-translate-y-0.5",
+                          isActive
+                            ? "border-[var(--color-accent-primary)] bg-[var(--color-accent-primary)] text-white shadow-glow-accent"
+                            : "border-white/15 bg-white/[0.06] text-white/85 hover:border-[var(--color-accent-primary)]/45 hover:bg-[var(--color-accent-primary)]/10 hover:text-white"
+                        )}
+                        style={isActive ? { color: "#ffffff" } : undefined}
+                      >
+                        {item}
+                      </button>
+                    );
+                  })}
                 </div>
               </motion.div>
             ))}
           </div>
+
+          <AnimatePresence>
+            {activeSkill ? (
+              <motion.div
+                key={activeSkill.name}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: 6 }}
+                transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
+                className="mt-5 rounded-2xl border p-4 sm:p-5"
+                style={{
+                  background: "var(--color-surface-base)",
+                  borderColor: "var(--color-border-hover)"
+                }}
+              >
+                <div className="flex items-start justify-between gap-3">
+                  <div>
+                    <span
+                      className="inline-block rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
+                      style={{
+                        background: "var(--color-glow-primary)",
+                        color: "var(--color-accent-primary)"
+                      }}
+                    >
+                      {activeSkill.category}
+                    </span>
+                    <h3 className="mt-1.5 text-base font-bold text-white">{activeSkill.name}</h3>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setActiveSkill(null)}
+                    aria-label="Close skill details"
+                    className="rounded-lg border border-[var(--color-border-subtle)] p-1 text-white/60 transition hover:text-white"
+                  >
+                    <X size={14} />
+                  </button>
+                </div>
+                {SKILL_INSIGHTS[activeSkill.name] ? (
+                  <div className="mt-3 grid gap-3 text-xs leading-relaxed sm:grid-cols-2 sm:text-sm">
+                    <p className="text-white/80">
+                      <span className="font-semibold text-white">What it is: </span>
+                      {SKILL_INSIGHTS[activeSkill.name].what}
+                    </p>
+                    <p
+                      className="border-l-2 pl-3 text-white/85"
+                      style={{ borderColor: "var(--color-accent-primary)" }}
+                    >
+                      <span className="font-semibold" style={{ color: "var(--color-accent-primary)" }}>
+                        Business impact:{" "}
+                      </span>
+                      {SKILL_INSIGHTS[activeSkill.name].impact}
+                    </p>
+                  </div>
+                ) : (
+                  <p className="mt-2 text-xs leading-relaxed text-white/75 sm:text-sm">
+                    Core hands-on capability in <span className="font-semibold text-white">{activeSkill.category}</span> applied across production software, AI engineering, and analytics projects.
+                  </p>
+                )}
+              </motion.div>
+            ) : null}
+          </AnimatePresence>
         </motion.section>
 
         <motion.section
