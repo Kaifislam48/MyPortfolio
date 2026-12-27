@@ -243,7 +243,7 @@ export default function PortfolioShell() {
             <div className="flex flex-wrap items-center gap-3">
               <motion.div whileHover={{ y: -3, scale: 1.01 }} whileTap={{ scale: 0.99 }}>
                 <a
-                  href="/resumes/Kaif_Islam_AI_Engineer_Resume.pdf"
+                  href="/resumes/KaifIslam_AIEngineerResume.pdf"
                   target="_blank"
                   rel="noreferrer"
                   download
@@ -688,7 +688,7 @@ export default function PortfolioShell() {
             </div>
             <div className="mt-7 flex flex-wrap gap-3">
               <a
-                href="/resumes/Kaif_Islam_AI_Engineer_Resume.pdf"
+                href="/resumes/KaifIslam_AIEngineerResume.pdf"
                 target="_blank"
                 rel="noreferrer"
                 download
