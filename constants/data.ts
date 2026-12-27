@@ -140,7 +140,7 @@ export const projects = [
       "AI-assisted contract and renewal intelligence platform integrating Claude LLM via Model Context Protocol (MCP) for structured contract extraction, renewal tracking, financial risk assessment, human-in-the-loop review, and audit trails.",
     stack:
       "Claude AI, MCP, React.js, TypeScript, Hono, REST APIs, Cloudflare Workers, D1, Zod, Vitest",
-    github: "",
+    github: "https://github.com/Kaifislam48/renewguard",
     demo: ""
   },
   {
@@ -150,7 +150,17 @@ export const projects = [
       "Multilingual voice-first Generative AI financial assistant MVP enabling credit recording, repayments, and balance inquiries in Hindi, Hinglish, and English with local LLM inference, human-in-the-loop confirmation, and transactional PostgreSQL guarantees.",
     stack:
       "Python, FastAPI, Qwen2.5:3B, Ollama, React.js, PostgreSQL, Pydantic, SQLAlchemy, Nginx, Docker",
-    github: "",
+    github: "https://github.com/Kaifislam48/DukaanOS-AI",
+    demo: ""
+  },
+  {
+    title: "TravelPulse Analytics",
+    type: "ai",
+    description:
+      "End-to-end B2B travel business intelligence and operational analytics platform analyzing 25,000 bookings across 500 agents and 100 suppliers — covering revenue, profitability, Power BI dashboards, cancellation risk (16.62% vs 9% avg), and supplier reliability.",
+    stack:
+      "Python, PostgreSQL, SQL (CTEs, Window Functions), Microsoft Excel, Power BI, DAX",
+    github: "https://github.com/Kaifislam48/TravelPulse-Analytics",
     demo: ""
   },
   {
