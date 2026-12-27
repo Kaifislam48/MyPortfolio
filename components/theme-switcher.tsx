@@ -6,6 +6,7 @@ import { THEMES, useTheme } from "./theme-provider";
 
 export default function ThemeSwitcher() {
   const { theme, setTheme } = useTheme();
+  const isLight = theme === "light-cream";
   const [open, setOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
 
@@ -37,20 +38,22 @@ export default function ThemeSwitcher() {
               position: "absolute",
               bottom: "calc(100% + 12px)",
               right: 0,
-              background: "rgba(10, 20, 40, 0.85)",
+              background: isLight ? "rgba(255, 253, 249, 0.94)" : "rgba(10, 20, 40, 0.85)",
               backdropFilter: "blur(24px)",
               WebkitBackdropFilter: "blur(24px)",
-              border: "1px solid rgba(255,255,255,0.12)",
+              border: isLight ? "1px solid rgba(60, 48, 34, 0.14)" : "1px solid rgba(255,255,255,0.12)",
               borderRadius: 16,
               padding: "12px 14px",
               display: "flex",
               flexDirection: "column",
               gap: 8,
-              minWidth: 180,
-              boxShadow: "0 20px 60px rgba(0,0,0,0.5)"
+              minWidth: 185,
+              boxShadow: isLight
+                ? "0 18px 48px rgba(42, 33, 24, 0.14)"
+                : "0 20px 60px rgba(0,0,0,0.5)"
             }}
           >
-            <p style={{ margin: 0, fontSize: 10, letterSpacing: "0.12em", color: "rgba(255,255,255,0.45)", textTransform: "uppercase", paddingBottom: 4 }}>
+            <p style={{ margin: 0, fontSize: 10, letterSpacing: "0.12em", color: isLight ? "rgba(42,33,24,0.55)" : "rgba(255,255,255,0.45)", textTransform: "uppercase", paddingBottom: 4 }}>
               Theme
             </p>
             {THEMES.map((t) => (
@@ -62,7 +65,12 @@ export default function ThemeSwitcher() {
                   display: "flex",
                   alignItems: "center",
                   gap: 10,
-                  background: theme === t.name ? "rgba(255,255,255,0.08)" : "transparent",
+                  background:
+                    theme === t.name
+                      ? isLight
+                        ? "rgba(31, 78, 95, 0.08)"
+                        : "rgba(255,255,255,0.08)"
+                      : "transparent",
                   border: "none",
                   borderRadius: 10,
                   padding: "6px 8px",
@@ -72,7 +80,9 @@ export default function ThemeSwitcher() {
                 }}
                 onMouseEnter={(e) => {
                   if (theme !== t.name)
-                    (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.05)";
+                    (e.currentTarget as HTMLButtonElement).style.background = isLight
+                      ? "rgba(60, 48, 34, 0.05)"
+                      : "rgba(255,255,255,0.05)";
                 }}
                 onMouseLeave={(e) => {
                   if (theme !== t.name)
@@ -86,10 +96,11 @@ export default function ThemeSwitcher() {
                     height: 20,
                     borderRadius: "50%",
                     background: t.color,
+                    border: t.name === "light-cream" ? "1px solid rgba(60,48,34,0.22)" : "none",
                     display: "block",
                     flexShrink: 0,
                     boxShadow: theme === t.name ? `0 0 10px ${t.color}88` : "none",
-                    outline: theme === t.name ? `2px solid ${t.color}` : "2px solid transparent",
+                    outline: theme === t.name ? `2px solid ${isLight ? "#1F4E5F" : t.color}` : "2px solid transparent",
                     outlineOffset: 2,
                     transition: "outline 0.2s ease, box-shadow 0.2s ease",
                   }}
@@ -97,7 +108,10 @@ export default function ThemeSwitcher() {
                 <span
                   style={{
                     fontSize: 12,
-                    color: theme === t.name ? "#fff" : "rgba(255,255,255,0.6)",
+                    color:
+                      theme === t.name
+                        ? isLight ? "#1F1B16" : "#fff"
+                        : isLight ? "#554A3E" : "rgba(255,255,255,0.6)",
                     fontWeight: theme === t.name ? 600 : 400,
                     transition: "color 0.2s ease",
                     whiteSpace: "nowrap",
@@ -106,7 +120,7 @@ export default function ThemeSwitcher() {
                   {t.label}
                 </span>
                 {theme === t.name && (
-                  <span style={{ marginLeft: "auto", width: 6, height: 6, borderRadius: "50%", background: t.color, flexShrink: 0 }} />
+                  <span style={{ marginLeft: "auto", width: 6, height: 6, borderRadius: "50%", background: isLight ? "#1F4E5F" : t.color, flexShrink: 0 }} />
                 )}
               </button>
             ))}
@@ -124,18 +138,20 @@ export default function ThemeSwitcher() {
           width: 44,
           height: 44,
           borderRadius: "50%",
-          background: "rgba(255,255,255,0.08)",
+          background: isLight ? "rgba(255, 253, 249, 0.92)" : "rgba(255,255,255,0.08)",
           backdropFilter: "blur(20px)",
           WebkitBackdropFilter: "blur(20px)",
-          border: "1px solid rgba(255,255,255,0.15)",
+          border: isLight ? "1px solid rgba(60, 48, 34, 0.16)" : "1px solid rgba(255,255,255,0.15)",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
           cursor: "pointer",
-          color: "white",
+          color: isLight ? "#1F4E5F" : "white",
           animation: open ? "none" : "theme-btn-pulse 2.5s ease-out infinite",
-          boxShadow: "0 4px 24px rgba(0,0,0,0.3)",
-          transition: "background 0.3s ease, border-color 0.3s ease",
+          boxShadow: isLight
+            ? "0 8px 28px rgba(42, 33, 24, 0.14)"
+            : "0 4px 24px rgba(0,0,0,0.3)",
+          transition: "background 0.3s ease, border-color 0.3s ease, color 0.3s ease",
         }}
       >
         <AnimatePresence mode="wait">

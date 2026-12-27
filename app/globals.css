@@ -6,43 +6,192 @@
    EXISTING VARIABLES (preserved)
    ============================================================ */
 :root {
-  color-scheme: dark;
-  --surface-deep: #060d16;
-  --surface-base: #123049;
-  --accent-cyan: rgba(56, 224, 245, 0.45);
-  --accent-violet: rgba(183, 148, 246, 0.35);
+  color-scheme: light;
+  --surface-deep: #faf7f2;
+  --surface-base: #f3ede2;
+  --accent-cyan: rgba(31, 78, 95, 0.25);
+  --accent-violet: rgba(140, 90, 43, 0.2);
 
-  /* Theme CSS variables — default: Midnight Blue */
+  /* Theme CSS variables — default: Light Cream */
+  --color-surface-deep: #faf7f2;
+  --color-surface-base: #f3ede2;
+  --color-surface-card: rgba(255, 253, 249, 0.86);
+  --color-accent-primary: #1f4e5f;
+  --color-accent-secondary: #8c5a2b;
+  --color-accent-tertiary: #3a6b7c;
+  --color-on-accent: #faf7f2;
+  --color-glow-primary: rgba(31, 78, 95, 0.14);
+  --color-glow-secondary: rgba(140, 90, 43, 0.11);
+  --color-text-primary: #1f1b16;
+  --color-text-secondary: #554a3e;
+  --color-border-subtle: rgba(60, 48, 34, 0.12);
+  --color-border-hover: rgba(31, 78, 95, 0.36);
+  --color-particle: rgba(140, 90, 43, 0.24);
+  --color-cursor-glow: radial-gradient(circle, rgba(31, 78, 95, 0.06) 0%, rgba(140, 90, 43, 0.03) 38%, transparent 72%);
+}
+
+/* ============================================================
+   8 PREMIUM THEMES (Light Cream default + 7 dark themes)
+   ============================================================ */
+
+/* Light Cream (default — warm editorial luxury) */
+[data-theme="light-cream"] {
+  color-scheme: light;
+  --color-surface-deep: #faf7f2;
+  --color-surface-base: #f3ede2;
+  --color-surface-card: rgba(255, 253, 249, 0.86);
+  --color-accent-primary: #1f4e5f;
+  --color-accent-secondary: #8c5a2b;
+  --color-accent-tertiary: #3a6b7c;
+  --color-on-accent: #faf7f2;
+  --color-glow-primary: rgba(31, 78, 95, 0.14);
+  --color-glow-secondary: rgba(140, 90, 43, 0.11);
+  --color-text-primary: #1f1b16;
+  --color-text-secondary: #554a3e;
+  --color-border-subtle: rgba(60, 48, 34, 0.12);
+  --color-border-hover: rgba(31, 78, 95, 0.36);
+  --color-particle: rgba(140, 90, 43, 0.24);
+  --color-cursor-glow: radial-gradient(circle, rgba(31, 78, 95, 0.06) 0%, rgba(140, 90, 43, 0.03) 38%, transparent 72%);
+}
+[data-theme="light-cream"] body, body[data-theme="light-cream"] {
+  background:
+    radial-gradient(ellipse 130% 65% at 50% -25%, rgba(31, 78, 95, 0.06), transparent 52%),
+    radial-gradient(circle at 90% 10%, rgba(140, 90, 43, 0.07), transparent 34%),
+    radial-gradient(circle at 6% 52%, rgba(214, 198, 173, 0.28), transparent 40%),
+    linear-gradient(180deg, #faf7f2 0%, #f5efe6 48%, #efe7d9 100%);
+  color: #1f1b16;
+}
+[data-theme="light-cream"] .bg-hero-gradient {
+  background-image:
+    radial-gradient(ellipse 125% 75% at 50% -20%, rgba(31, 78, 95, 0.06), transparent 50%),
+    radial-gradient(circle at 0% 38%, rgba(140, 90, 43, 0.07), transparent 42%),
+    radial-gradient(circle at 100% 18%, rgba(204, 186, 158, 0.22), transparent 40%),
+    radial-gradient(circle at 80% 85%, rgba(31, 78, 95, 0.05), transparent 45%),
+    linear-gradient(172deg, #faf7f2 0%, #f6f0e7 42%, #f1e9dc 78%, #ebe2d2 100%) !important;
+  color: #1f1b16 !important;
+}
+[data-theme="light-cream"] .glass-card {
+  background: rgba(255, 253, 249, 0.86);
+  border-color: rgba(60, 48, 34, 0.11);
+  box-shadow: 0 10px 30px rgba(42, 33, 24, 0.05), 0 1px 2px rgba(42, 33, 24, 0.04);
+}
+[data-theme="light-cream"] .glass-card:hover {
+  border-color: rgba(31, 78, 95, 0.3);
+  box-shadow:
+    0 18px 42px rgba(42, 33, 24, 0.09),
+    0 4px 12px rgba(31, 78, 95, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+[data-theme="light-cream"] .glass-nav {
+  background: rgba(255, 253, 249, 0.82);
+  border-color: rgba(60, 48, 34, 0.12);
+  box-shadow: 0 8px 28px rgba(42, 33, 24, 0.06);
+}
+[data-theme="light-cream"] .banner-inner {
+  background: rgba(255, 252, 246, 0.94) !important;
+}
+[data-theme="light-cream"] .btn-accent {
+  color: #faf7f2 !important;
+}
+[data-theme="light-cream"] .text-white {
+  color: #1f1b16 !important;
+}
+[data-theme="light-cream"] .text-white\/90 {
+  color: #2c251d !important;
+}
+[data-theme="light-cream"] .text-white\/85 {
+  color: #362e24 !important;
+}
+[data-theme="light-cream"] .text-white\/80 {
+  color: #463c30 !important;
+}
+[data-theme="light-cream"] .text-white\/75 {
+  color: #554a3e !important;
+}
+[data-theme="light-cream"] .text-white\/70 {
+  color: #5f5346 !important;
+}
+[data-theme="light-cream"] .text-white\/65 {
+  color: #6a5d4f !important;
+}
+[data-theme="light-cream"] .text-white\/60 {
+  color: #706354 !important;
+}
+[data-theme="light-cream"] .text-white\/50 {
+  color: #7a6d5d !important;
+}
+[data-theme="light-cream"] .text-neon,
+[data-theme="light-cream"] .text-cyan-200\/85,
+[data-theme="light-cream"] .text-cyan-200\/90 {
+  color: #1f4e5f !important;
+}
+[data-theme="light-cream"] .hover\:text-white:hover {
+  color: #1f1b16 !important;
+}
+[data-theme="light-cream"] .bg-black\/30 {
+  background-color: rgba(60, 48, 34, 0.08) !important;
+}
+[data-theme="light-cream"] .bg-white\/5,
+[data-theme="light-cream"] .bg-white\/\[0\.05\],
+[data-theme="light-cream"] .bg-white\/\[0\.06\] {
+  background-color: rgba(60, 48, 34, 0.055) !important;
+}
+[data-theme="light-cream"] .hover\:bg-white\/10:hover {
+  background-color: rgba(31, 78, 95, 0.09) !important;
+}
+[data-theme="light-cream"] .border-white\/12,
+[data-theme="light-cream"] .border-white\/15,
+[data-theme="light-cream"] .border-white\/20,
+[data-theme="light-cream"] .border-white\/30 {
+  border-color: rgba(60, 48, 34, 0.14) !important;
+}
+[data-theme="light-cream"] .ring-white\/15 {
+  --tw-ring-color: rgba(60, 48, 34, 0.12) !important;
+}
+[data-theme="light-cream"] .spotlight-card::after {
+  background: radial-gradient(
+    circle 190px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(31, 78, 95, 0.055),
+    transparent 80%
+  );
+}
+[data-theme="light-cream"] .glass-shine::before {
+  background: linear-gradient(
+    120deg,
+    transparent 34%,
+    rgba(140, 90, 43, 0.06) 48%,
+    rgba(255, 255, 255, 0.45) 52%,
+    transparent 66%
+  );
+}
+
+/* Midnight Blue */
+[data-theme="midnight-blue"] {
+  color-scheme: dark;
   --color-surface-deep: #050816;
   --color-surface-base: #0a1e3d;
   --color-surface-card: rgba(20, 50, 90, 0.52);
   --color-accent-primary: #38e0f5;
   --color-accent-secondary: #b794f6;
   --color-accent-tertiary: #e879f9;
+  --color-on-accent: #050816;
   --color-glow-primary: rgba(56, 224, 245, 0.22);
   --color-glow-secondary: rgba(183, 148, 246, 0.14);
   --color-text-primary: #ffffff;
   --color-text-secondary: rgba(255, 255, 255, 0.75);
-  --color-border-subtle: rgba(255, 255, 255, 0.08);
-  --color-border-hover: rgba(56, 224, 245, 0.4);
-}
-
-/* ============================================================
-   7 PREMIUM THEMES
-   ============================================================ */
-
-/* Midnight Blue (default — matches existing design) */
-[data-theme="midnight-blue"] {
-  --color-surface-deep: #050816;
-  --color-surface-base: #0a1e3d;
-  --color-surface-card: rgba(20, 50, 90, 0.52);
-  --color-accent-primary: #38e0f5;
-  --color-accent-secondary: #b794f6;
-  --color-accent-tertiary: #e879f9;
-  --color-glow-primary: rgba(56, 224, 245, 0.22);
-  --color-glow-secondary: rgba(183, 148, 246, 0.14);
   --color-border-subtle: rgba(56, 224, 245, 0.1);
   --color-border-hover: rgba(56, 224, 245, 0.45);
+  --color-particle: rgba(255, 255, 255, 0.55);
+  --color-cursor-glow: radial-gradient(circle, rgba(200, 240, 255, 0.045) 0%, rgba(200, 240, 255, 0.015) 35%, transparent 70%);
+}
+[data-theme="midnight-blue"] body, body[data-theme="midnight-blue"] {
+  background:
+    radial-gradient(ellipse 130% 70% at 50% -35%, rgba(56, 224, 245, 0.11), transparent 50%),
+    radial-gradient(circle at 92% 8%, rgba(232, 121, 249, 0.1), transparent 32%),
+    radial-gradient(circle at 5% 55%, rgba(139, 92, 246, 0.12), transparent 38%),
+    radial-gradient(circle at 50% 110%, rgba(15, 40, 65, 0.65), transparent 48%),
+    linear-gradient(180deg, #0a1623 0%, #123049 42%, #0e2d44 100%);
+  color: #fff;
 }
 
 /* Aurora */
@@ -194,19 +343,18 @@ body {
   margin: 0;
   font-family: var(--font-inter), Arial, Helvetica, sans-serif;
   background:
-    radial-gradient(ellipse 130% 70% at 50% -35%, rgba(56, 224, 245, 0.11), transparent 50%),
-    radial-gradient(circle at 92% 8%, rgba(232, 121, 249, 0.1), transparent 32%),
-    radial-gradient(circle at 5% 55%, rgba(139, 92, 246, 0.12), transparent 38%),
-    radial-gradient(circle at 50% 110%, rgba(15, 40, 65, 0.65), transparent 48%),
-    linear-gradient(180deg, #0a1623 0%, #123049 42%, #0e2d44 100%);
-  color: #fff;
+    radial-gradient(ellipse 130% 65% at 50% -25%, rgba(31, 78, 95, 0.06), transparent 52%),
+    radial-gradient(circle at 90% 10%, rgba(140, 90, 43, 0.07), transparent 34%),
+    radial-gradient(circle at 6% 52%, rgba(214, 198, 173, 0.28), transparent 40%),
+    linear-gradient(180deg, #faf7f2 0%, #f5efe6 48%, #efe7d9 100%);
+  color: #1f1b16;
   text-rendering: optimizeLegibility;
-  transition: background 0.8s ease, color 0.4s ease;
+  transition: background 0.6s ease, color 0.35s ease;
 }
 
 ::selection {
-  background: var(--color-accent-primary, rgba(56, 224, 245, 0.35));
-  color: var(--color-surface-deep, #050816);
+  background: var(--color-accent-primary, #1f4e5f);
+  color: var(--color-on-accent, #faf7f2);
 }
 
 .glass-shine {

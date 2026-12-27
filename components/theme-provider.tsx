@@ -2,6 +2,7 @@
 import React, { createContext, useContext, useEffect, useLayoutEffect, useState } from "react";
 
 export type ThemeName =
+  | "light-cream"
   | "midnight-blue"
   | "aurora"
   | "royal-purple"
@@ -11,7 +12,8 @@ export type ThemeName =
   | "sunset-gradient";
 
 export const THEMES: { name: ThemeName; label: string; color: string }[] = [
-  { name: "midnight-blue",   label: "Midnight Blue",  color: "#38e0f5" },
+  { name: "light-cream",     label: "Light Cream",     color: "#E8DFCF" },
+  { name: "midnight-blue",   label: "Midnight Blue",   color: "#38e0f5" },
   { name: "aurora",          label: "Aurora",          color: "#4ade80" },
   { name: "royal-purple",    label: "Royal Purple",    color: "#c084fc" },
   { name: "ocean",           label: "Ocean",           color: "#06b6d4" },
@@ -26,7 +28,7 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: "midnight-blue",
+  theme: "light-cream",
   setTheme: () => {},
 });
 
@@ -34,21 +36,23 @@ export function useTheme() {
   return useContext(ThemeContext);
 }
 
+const THEME_STORAGE_KEY = "portfolio-theme-v2";
+
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<ThemeName>("midnight-blue");
+  const [theme, setThemeState] = useState<ThemeName>("light-cream");
 
   // Apply immediately before paint to prevent flash
   useLayoutEffect(() => {
     try {
-      const stored = localStorage.getItem("portfolio-theme") as ThemeName | null;
+      const stored = localStorage.getItem(THEME_STORAGE_KEY) as ThemeName | null;
       if (stored && THEMES.find((t) => t.name === stored)) {
         setThemeState(stored);
         document.documentElement.setAttribute("data-theme", stored);
       } else {
-        document.documentElement.setAttribute("data-theme", "midnight-blue");
+        document.documentElement.setAttribute("data-theme", "light-cream");
       }
     } catch {
-      document.documentElement.setAttribute("data-theme", "midnight-blue");
+      document.documentElement.setAttribute("data-theme", "light-cream");
     }
   }, []);
 
@@ -56,7 +60,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
     try {
-      localStorage.setItem("portfolio-theme", theme);
+      localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {
       // ignore storage errors
     }

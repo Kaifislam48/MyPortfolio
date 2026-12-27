@@ -48,11 +48,10 @@ export default function CursorGlow() {
         height: 300,
         borderRadius: "50%",
         background:
-          "radial-gradient(circle, rgba(200, 240, 255, 0.045) 0%, rgba(200, 240, 255, 0.015) 35%, transparent 70%)",
+          "var(--color-cursor-glow, radial-gradient(circle, rgba(200, 240, 255, 0.045) 0%, rgba(200, 240, 255, 0.015) 35%, transparent 70%))",
         pointerEvents: "none",
         zIndex: 9999,
         willChange: "transform",
-        mixBlendMode: "screen",
       }}
     />
   );

@@ -111,7 +111,7 @@ export default function AnimatedBackground() {
             width: p.size,
             height: p.size,
             borderRadius: "50%",
-            background: "rgba(255,255,255,0.55)",
+            background: "var(--color-particle, rgba(255,255,255,0.55))",
             willChange: "transform, opacity",
             animation: `float-particle ${p.dur} linear ${p.delay} infinite`,
           }}

@@ -161,16 +161,16 @@ export default function PortfolioShell() {
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_55%_at_50%_-5%,rgba(56,224,245,0.06),transparent_58%)]" />
       {/* Scroll progress bar — gradient uses theme accent colors */}
       <motion.div
-        style={{ scaleX }}
-        className="fixed left-0 right-0 top-0 z-50 h-[3px] origin-left bg-gradient-to-r from-fuchsia-500 via-cyan-400 to-violet-500 shadow-[0_0_20px_rgba(56,224,245,0.45)]"
+        style={{ scaleX, background: "linear-gradient(90deg, var(--color-accent-primary), var(--color-accent-secondary), var(--color-accent-tertiary))" }}
+        className="fixed left-0 right-0 top-0 z-50 h-[3px] origin-left shadow-[0_0_20px_var(--color-glow-primary)]"
       />
       <motion.div
-        style={{ y: orbY }}
-        className="pointer-events-none absolute -left-20 top-12 h-72 w-72 rounded-full bg-gradient-to-br from-violet-500/35 to-fuchsia-600/20 blur-3xl"
+        style={{ y: orbY, background: "radial-gradient(circle, var(--color-glow-primary), transparent 70%)" }}
+        className="pointer-events-none absolute -left-20 top-12 h-72 w-72 rounded-full opacity-70 blur-3xl"
       />
       <motion.div
-        style={{ y: orbYSecondary }}
-        className="pointer-events-none absolute -right-20 top-[30rem] h-80 w-80 rounded-full bg-gradient-to-br from-cyan-400/30 to-sky-600/15 blur-3xl"
+        style={{ y: orbYSecondary, background: "radial-gradient(circle, var(--color-glow-secondary), transparent 70%)" }}
+        className="pointer-events-none absolute -right-20 top-[30rem] h-80 w-80 rounded-full opacity-70 blur-3xl"
       />
       <div className="pointer-events-none absolute inset-0 opacity-[0.04] [background-image:radial-gradient(rgba(200,240,255,0.9)_0.55px,transparent_0.55px)] [background-size:22px_22px]" />
       <section className="mx-auto min-h-screen max-w-6xl px-4 pb-24 pt-8 sm:px-6 lg:px-8">
@@ -185,7 +185,7 @@ export default function PortfolioShell() {
               className={cn(
                 "rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-300",
                 view === "ai"
-                  ? "bg-gradient-to-r from-[var(--color-accent-primary)] to-[var(--color-accent-secondary)] text-black shadow-glow-accent"
+                  ? "btn-accent bg-gradient-to-r from-[var(--color-accent-primary)] to-[var(--color-accent-secondary)] text-black shadow-glow-accent"
                   : "text-white/60 hover:text-white"
               )}
               onClick={() => setView("ai")}
@@ -196,7 +196,7 @@ export default function PortfolioShell() {
               className={cn(
                 "rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-300",
                 view === "software"
-                  ? "bg-gradient-to-r from-[var(--color-accent-primary)] to-[var(--color-accent-secondary)] text-black shadow-glow-accent"
+                  ? "btn-accent bg-gradient-to-r from-[var(--color-accent-primary)] to-[var(--color-accent-secondary)] text-black shadow-glow-accent"
                   : "text-white/60 hover:text-white"
               )}
               onClick={() => setView("software")}
@@ -230,7 +230,7 @@ export default function PortfolioShell() {
                   target="_blank"
                   rel="noreferrer"
                   download
-                  className="group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[var(--color-accent-secondary)] via-[var(--color-accent-tertiary)] to-[var(--color-accent-primary)] px-4 py-2.5 text-sm font-semibold text-black shadow-glow-theme transition-all duration-300 hover:scale-[1.02] hover:shadow-glow-theme-lg"
+                  className="btn-accent group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[var(--color-accent-secondary)] via-[var(--color-accent-tertiary)] to-[var(--color-accent-primary)] px-4 py-2.5 text-sm font-semibold text-black shadow-glow-theme transition-all duration-300 hover:scale-[1.02] hover:shadow-glow-theme-lg"
                   style={{ backgroundSize: '200% auto', animation: 'gradient-shift 4s ease infinite' }}
                 >
                   Download Resume
@@ -336,7 +336,7 @@ export default function PortfolioShell() {
           className="relative mt-16 overflow-hidden rounded-3xl p-[1.5px] shadow-glow-theme"
           style={{ background: 'linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary), var(--color-accent-tertiary))', backgroundSize: '200% auto', animation: 'gradient-shift 5s ease infinite' }}
         >
-          <div className="rounded-[calc(1.5rem-1.5px)] bg-[#0a1623]/92 px-5 py-6 backdrop-blur-xl sm:px-8 sm:py-8">
+          <div className="banner-inner rounded-[calc(1.5rem-1.5px)] bg-[#0a1623]/92 px-5 py-6 backdrop-blur-xl sm:px-8 sm:py-8">
             <p className="gradient-text text-center text-sm font-semibold tracking-wide sm:text-base">
               {aiStackWorkflow.banner}
             </p>
@@ -521,7 +521,7 @@ export default function PortfolioShell() {
                     style={{
                       background: 'var(--color-glow-primary)',
                       color: 'var(--color-accent-primary)',
-                      border: '1px solid rgba(56,224,245,0.25)',
+                      border: '1px solid var(--color-border-subtle)',
                     }}
                   >
                     {project.type === "ai" ? "AI & ML" : "Software + AI"}
@@ -668,7 +668,7 @@ export default function PortfolioShell() {
                 target="_blank"
                 rel="noreferrer"
                 download
-                className="rounded-xl px-4 py-3 text-center text-sm font-semibold text-black transition-all duration-300 hover:scale-[1.02] hover:shadow-glow-theme"
+                className="btn-accent rounded-xl px-4 py-3 text-center text-sm font-semibold text-black transition-all duration-300 hover:scale-[1.02] hover:shadow-glow-theme"
                 style={{ background: 'linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary), var(--color-accent-tertiary))', backgroundSize: '200% auto', animation: 'gradient-shift 4s ease infinite' }}
               >
                 Download Resume
