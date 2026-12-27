@@ -58,7 +58,7 @@ export default function IntroScreen({ onEnter }: { onEnter?: () => void }) {
           className="bg-hero-gradient fixed inset-0 z-[100] flex items-center justify-center px-6"
           role="dialog"
           aria-modal="true"
-          aria-label="Mr Kaif Portfolio"
+          aria-label="Kaif Islam"
         >
           <div className="hero-grid-bg pointer-events-none absolute inset-0 opacity-75" />
           <div
@@ -88,7 +88,7 @@ export default function IntroScreen({ onEnter }: { onEnter?: () => void }) {
             </p>
 
             <h1 className="gradient-text mt-6 text-4xl font-extrabold tracking-tight sm:text-5xl">
-              Mr. Kaif Portfolio
+              Kaif Islam
             </h1>
 
             <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/70 sm:text-base">
