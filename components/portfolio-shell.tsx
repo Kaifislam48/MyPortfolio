@@ -60,6 +60,7 @@ import { AI_TOOL_DETAILS } from "@/constants/tool-details";
 import { SKILL_INSIGHTS } from "@/constants/skill-insights";
 import CommandPalette from "./command-palette";
 import IntroScreen from "./intro-screen";
+import PortfolioAssistant from "./portfolio-assistant";
 
 function TypingHeadline({ words }: { words: string[] }) {
   const [index, setIndex] = useState(0);
@@ -302,6 +303,7 @@ export default function PortfolioShell() {
         onSwitchView={setView}
         onCopyEmail={handleCopyEmail}
       />
+      <PortfolioAssistant />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_55%_at_50%_-5%,rgba(56,224,245,0.06),transparent_58%)]" />
       {/* Scroll progress bar — gradient uses theme accent colors */}
       <motion.div
