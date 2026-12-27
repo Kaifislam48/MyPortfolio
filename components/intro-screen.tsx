@@ -11,6 +11,7 @@ interface FallingTerm {
   category: string;
   definition: string;
   realWorld: string;
+  example: string;
   left: string;
   duration: string;
   delay: string;
@@ -22,8 +23,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "LLMs",
     category: "Generative AI",
-    definition: "Large neural networks trained on vast text and code to understand, reason, and generate human-like language.",
-    realWorld: "Powers copilots, contract review, customer support triage, and automated report generation.",
+    definition: "Large neural networks trained on vast text and code to understand context, reason, and generate fluent output.",
+    realWorld: "Powers copilots, contract review, support triage, and automated report generation.",
+    example: "Reading a 40-page vendor contract and flagging auto-renewal traps in 5 seconds.",
     left: "4%",
     duration: "24s",
     delay: "-2s",
@@ -33,8 +35,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "RAG",
     category: "AI Architecture",
-    definition: "Retrieval-Augmented Generation grounds LLM answers with fresh, private documents fetched at query time.",
-    realWorld: "Used in enterprise knowledge bots, legal Q&A, and medical assistants to reduce hallucinations.",
+    definition: "Retrieval-Augmented Generation fetches private, up-to-date facts before the LLM writes its answer, reducing hallucinations.",
+    realWorld: "Used in enterprise knowledge bots, legal Q&A, and policy assistants.",
+    example: "An HR bot pulling the exact 2026 leave rule from your PDF before answering an employee.",
     left: "10%",
     duration: "27s",
     delay: "-13s",
@@ -44,8 +47,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "Agentic AI",
     category: "Autonomous Systems",
-    definition: "AI systems that plan multi-step goals, call tools, verify results, and recover from errors with minimal prompting.",
-    realWorld: "Automates ticket resolution, lead qualification, software debugging, and operations workflows.",
+    definition: "AI that plans multi-step goals, calls tools, checks results, and recovers from errors with minimal prompting.",
+    realWorld: "Automates ticket resolution, lead qualification, debugging, and ops workflows.",
+    example: "Checking inventory, drafting a supplier PO, and requesting manager approval automatically.",
     left: "15%",
     duration: "30s",
     delay: "-7s",
@@ -55,8 +59,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "MCP",
     category: "AI Protocol",
-    definition: "Model Context Protocol standardizes how AI models securely connect to external APIs, databases, and tools.",
-    realWorld: "Lets assistants like Claude read contracts, query SQL, and trigger verified business actions safely.",
+    definition: "Model Context Protocol gives AI models a secure, standardized plug-in interface to external APIs, databases, and tools.",
+    realWorld: "Lets assistants like Claude safely read contracts, query SQL, and run verified actions.",
+    example: "RenewGuard exposing contract extraction & risk-scoring tools directly to Claude via MCP.",
     left: "21%",
     duration: "23s",
     delay: "-16s",
@@ -66,8 +71,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "Transformers",
     category: "Deep Learning",
-    definition: "The attention-based neural architecture behind modern language, vision, and multimodal AI models.",
-    realWorld: "Drives translation, code completion, summarization, and document understanding at scale.",
+    definition: "The attention-based neural architecture that lets models weigh relationships between every word, patch, or token in parallel.",
+    realWorld: "Drives translation, code completion, summarization, and multimodal understanding.",
+    example: "Knowing \"it\" refers to \"the invoice\" rather than \"the email\" in a long paragraph.",
     left: "26%",
     duration: "32s",
     delay: "-4s",
@@ -77,8 +83,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "Multi-Agent Systems",
     category: "Autonomous Systems",
-    definition: "Multiple specialized AI agents collaborating together—each owning planning, research, execution, or review.",
-    realWorld: "Handles complex pipelines like end-to-end research synthesis, QA verification, and analytics.",
+    definition: "Specialized AI agents collaborating in roles such as planner, researcher, builder, and verifier.",
+    realWorld: "Handles complex workflows like research synthesis, QA automation, and analytics.",
+    example: "One agent extracts numbers from a report while another audits the math before sending.",
     left: "6%",
     duration: "34s",
     delay: "-20s",
@@ -88,8 +95,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "Embeddings",
     category: "ML Fundamentals",
-    definition: "Dense numerical vectors that encode semantic meaning so machines can measure similarity across text and media.",
-    realWorld: "Enables semantic search, resume-to-job matching, recommendations, and clustering.",
+    definition: "Dense number vectors encoding semantic meaning so machines can measure how similar two pieces of text or media are.",
+    realWorld: "Enables semantic search, resume-to-job matching, and recommendations.",
+    example: "Matching \"ML Engineer\" with \"Applied AI Scientist\" even without identical keywords.",
     left: "18%",
     duration: "26s",
     delay: "-22s",
@@ -99,8 +107,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "AI Evaluation",
     category: "Reliability",
-    definition: "Systematic testing of accuracy, groundedness, latency, safety, and regressions for LLM applications.",
-    realWorld: "Prevents broken prompts and hallucinations from reaching customers in production releases.",
+    definition: "Structured testing of accuracy, groundedness, latency, safety, and regressions before shipping LLM changes.",
+    realWorld: "Prevents broken prompts and silent hallucinations from reaching real users.",
+    example: "Running 200 golden Q&A pairs on every PR to catch accuracy drops before deploy.",
     left: "2%",
     duration: "29s",
     delay: "-3s",
@@ -110,8 +119,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "LangGraph",
     category: "AI Framework",
-    definition: "A stateful graph framework for orchestrating reliable, cyclical, human-in-the-loop LLM agent workflows.",
-    realWorld: "Used for approval-gated financial assistants, support bots, and structured extraction pipelines.",
+    definition: "A stateful graph framework for building reliable, looping, human-in-the-loop LLM agent workflows.",
+    realWorld: "Powers approval-gated financial assistants, support bots, and extraction pipelines.",
+    example: "Pausing an AI refund workflow for manager approval when the amount exceeds ₹5,000.",
     left: "23%",
     duration: "28s",
     delay: "-9s",
@@ -121,8 +131,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "Research",
     category: "Innovation",
-    definition: "Translating new papers, benchmarks, and model techniques into measurable engineering improvements.",
-    realWorld: "Turns emerging ideas like smaller efficient models and better evals into real product edges.",
+    definition: "Turning new papers, benchmarks, and model techniques into measurable production improvements.",
+    realWorld: "Converts ideas like efficient small models and better evals into real product edges.",
+    example: "Swapping a heavy cloud LLM for a tuned 3B model to cut latency and cost by 80%.",
     left: "12%",
     duration: "33s",
     delay: "-25s",
@@ -132,8 +143,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "System Design",
     category: "Architecture",
-    definition: "Designing scalable, fault-tolerant software components, data flows, caching, and clear service boundaries.",
-    realWorld: "Keeps fast-growing apps reliable under heavy traffic without runaway latency or cost.",
+    definition: "Structuring scalable, fault-tolerant services, caches, databases, and queues with clear trade-offs.",
+    realWorld: "Keeps fast-growing apps reliable under heavy traffic without runaway cost.",
+    example: "Adding Redis caching + read replicas so dashboard queries drop from 2s to 40ms.",
     left: "72%",
     duration: "29s",
     delay: "-5s",
@@ -143,8 +155,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "Distributed Systems",
     category: "Architecture",
-    definition: "Multiple networked services coordinating state, queues, retries, and consistency to act as one system.",
-    realWorld: "Powers global cloud platforms, real-time analytics, and resilient payment/booking backends.",
+    definition: "Multiple networked machines coordinating state, retries, and consistency to act as one reliable system.",
+    realWorld: "Powers global cloud platforms, real-time analytics, and payment backends.",
+    example: "Using idempotency keys so a retried payment request never charges a user twice.",
     left: "78%",
     duration: "34s",
     delay: "-18s",
@@ -154,8 +167,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "FastAPI",
     category: "Backend",
-    definition: "High-performance Python web framework with automatic type validation, async I/O, and OpenAPI docs.",
-    realWorld: "Ideal for serving ML/LLM inference APIs, RAG pipelines, and validated microservices.",
+    definition: "High-speed Python API framework with Pydantic type validation, async I/O, and automatic OpenAPI docs.",
+    realWorld: "Ideal for serving ML/LLM inference APIs, RAG pipelines, and microservices.",
+    example: "Validating voice-parsed ledger entries with Pydantic before writing to PostgreSQL.",
     left: "85%",
     duration: "24s",
     delay: "-11s",
@@ -165,8 +179,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "TypeScript",
     category: "Language",
-    definition: "Statically typed superset of JavaScript that catches bugs before runtime and improves team velocity.",
-    realWorld: "Standard for production React/Next.js frontends and reliable full-stack APIs.",
+    definition: "Statically typed JavaScript that catches contract bugs before runtime and makes refactoring safe.",
+    realWorld: "Industry standard for scalable React/Next.js frontends and full-stack APIs.",
+    example: "Catching a renamed API field during build time instead of crashing in production.",
     left: "90%",
     duration: "28s",
     delay: "-2s",
@@ -176,8 +191,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "Kubernetes",
     category: "Cloud & DevOps",
-    definition: "Container orchestration platform that automates deployment, scaling, healing, and traffic routing.",
-    realWorld: "Runs resilient production AI and web services across clouds with zero-downtime rollouts.",
+    definition: "Container orchestrator automating deployment, autoscaling, self-healing, and rolling updates.",
+    realWorld: "Runs resilient production AI and web workloads across clouds with zero downtime.",
+    example: "Auto-scaling from 3 to 20 API pods during a traffic spike, then scaling back down.",
     left: "75%",
     duration: "31s",
     delay: "-14s",
@@ -187,8 +203,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "PyTorch",
     category: "Deep Learning",
-    definition: "Flexible deep learning framework for building, fine-tuning, and deploying neural networks on GPUs.",
-    realWorld: "Backbone for custom NLP, computer vision, and LLM fine-tuning (LoRA) workflows.",
+    definition: "Flexible deep learning framework for training, fine-tuning, and running neural networks on GPUs.",
+    realWorld: "Backbone for custom NLP, vision, and LoRA fine-tuning workflows.",
+    example: "Fine-tuning a classifier on domain tickets to sort urgent bugs with 94% precision.",
     left: "81%",
     duration: "26s",
     delay: "-21s",
@@ -198,8 +215,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "Vector Search",
     category: "Data & AI",
-    definition: "Fast nearest-neighbor retrieval over embeddings to find conceptually relevant information in milliseconds.",
-    realWorld: "Drives hybrid RAG search, duplicate detection, and personalized product discovery.",
+    definition: "Fast nearest-neighbor lookup over embeddings to find conceptually related data in milliseconds.",
+    realWorld: "Powers hybrid RAG search, deduplication, and personalized recommendations.",
+    example: "Searching 1M support docs by meaning to surface the exact fix in under 30ms.",
     left: "88%",
     duration: "32s",
     delay: "-9s",
@@ -209,8 +227,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "SLMs",
     category: "Efficient AI",
-    definition: "Small Language Models optimized to run fast, privately, and cheaply on local hardware or edge servers.",
-    realWorld: "Enables offline voice assistants, low-latency classification, and privacy-first AI apps.",
+    definition: "Small Language Models engineered to run fast, privately, and cheaply on local or edge hardware.",
+    realWorld: "Enables offline voice assistants, low-latency routing, and privacy-first AI apps.",
+    example: "DukaanOS AI running Qwen2.5:3B locally with Ollama for multilingual voice bookkeeping.",
     left: "94%",
     duration: "22s",
     delay: "-15s",
@@ -220,8 +239,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "Azure AI",
     category: "Cloud AI",
-    definition: "Microsoft's cloud suite for deploying enterprise LLMs, speech, vision, and secure AI search services.",
-    realWorld: "Used by regulated businesses to ship compliant AI copilots with RBAC and monitoring.",
+    definition: "Microsoft's cloud AI suite for enterprise LLMs, speech, vision, and secure vector search.",
+    realWorld: "Lets regulated businesses ship compliant AI copilots with RBAC and observability.",
+    example: "Hosting an internal copilot inside a private VNet with audit logs and content safety.",
     left: "70%",
     duration: "27s",
     delay: "-23s",
@@ -231,8 +251,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "PostgreSQL",
     category: "Database",
-    definition: "Battle-tested relational database known for ACID transactions, complex SQL analytics, and extensibility.",
-    realWorld: "Stores financial ledgers, SaaS workspaces, B2B booking analytics, and vector embeddings.",
+    definition: "Battle-tested relational database known for ACID transactions, analytical SQL, and pgvector.",
+    realWorld: "Stores financial ledgers, SaaS workspaces, and B2B booking analytics.",
+    example: "Row-locking a balance update so two simultaneous repayments never corrupt a ledger.",
     left: "86%",
     duration: "30s",
     delay: "-26s",
@@ -242,8 +263,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "A2A Protocol",
     category: "AI Protocol",
-    definition: "Agent-to-Agent protocol enabling independent AI agents to discover capabilities and delegate tasks.",
-    realWorld: "Connects specialized enterprise agents across vendors for seamless multi-system automation.",
+    definition: "Agent-to-Agent protocol letting independent AI agents discover skills and delegate tasks safely.",
+    realWorld: "Connects specialized agents across teams or vendors for multi-system automation.",
+    example: "A sales agent delegating invoice verification directly to a finance agent.",
     left: "34%",
     duration: "30s",
     delay: "-14s",
@@ -253,8 +275,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "Docker",
     category: "Cloud & DevOps",
-    definition: "Packages apps and dependencies into portable containers that run identically everywhere.",
-    realWorld: "Eliminates 'works on my machine' issues across dev, CI/CD, and cloud deployments.",
+    definition: "Packages apps, runtime, and dependencies into portable containers that run identically anywhere.",
+    realWorld: "Eliminates environment bugs across local dev, CI/CD, and cloud production.",
+    example: "Launching FastAPI, PostgreSQL, and Nginx together with one docker compose up.",
     left: "44%",
     duration: "27s",
     delay: "-6s",
@@ -264,8 +287,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "REST APIs",
     category: "Backend",
-    definition: "Standard stateless HTTP interface design for clean communication between web, mobile, and AI services.",
-    realWorld: "Links frontends, third-party integrations, webhooks, and model endpoints reliably.",
+    definition: "Stateless HTTP interface pattern enabling clean communication between clients, services, and AI models.",
+    realWorld: "Connects frontends, mobile apps, webhooks, and external SaaS platforms.",
+    example: "Sending POST /contracts/analyze and receiving structured risk JSON back.",
     left: "56%",
     duration: "26s",
     delay: "-18s",
@@ -275,8 +299,9 @@ const FALLING_TERMS: FallingTerm[] = [
   {
     text: "CI/CD",
     category: "DevOps",
-    definition: "Automated pipelines that build, test, and ship every code change continuously with fast feedback.",
-    realWorld: "Lets engineering teams deploy safely multiple times a day with fewer bugs.",
+    definition: "Automated pipelines that lint, test, build, and deploy every commit continuously.",
+    realWorld: "Lets teams ship faster with fewer production regressions.",
+    example: "GitHub Actions running tests and auto-deploying your Next.js portfolio on every push.",
     left: "64%",
     duration: "29s",
     delay: "-11s",
@@ -295,8 +320,8 @@ export default function IntroScreen({ onEnter }: { onEnter?: () => void }) {
 
   const getAnchoredPos = (el: HTMLElement) => {
     const rect = el.getBoundingClientRect();
-    const cardW = Math.min(360, window.innerWidth - 32);
-    const cardH = 200;
+    const cardW = Math.min(390, window.innerWidth - 32);
+    const cardH = 245;
     const rawX = rect.left + rect.width / 2 - cardW / 2;
     const x = Math.max(16, Math.min(window.innerWidth - cardW - 16, rawX));
     const showAbove = rect.bottom + cardH + 16 > window.innerHeight;
@@ -496,7 +521,7 @@ export default function IntroScreen({ onEnter }: { onEnter?: () => void }) {
                 exit={{ opacity: 0, y: 6, scale: 0.96 }}
                 transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
                 onClick={(e) => e.stopPropagation()}
-                className="glass-card fixed z-30 w-[min(360px,calc(100%-2rem))] rounded-2xl p-5 text-left shadow-glow-theme"
+                className="glass-card fixed z-30 w-[min(390px,calc(100%-2rem))] rounded-2xl p-5 text-left shadow-glow-theme"
                 style={{
                   left: active.x,
                   top: active.y,
@@ -533,6 +558,10 @@ export default function IntroScreen({ onEnter }: { onEnter?: () => void }) {
                 <p className="mt-2.5 border-l-2 pl-3 text-xs leading-relaxed text-white/85" style={{ borderColor: "var(--color-accent-primary)" }}>
                   <span className="font-semibold" style={{ color: "var(--color-accent-primary)" }}>Real-world use: </span>
                   {activeTerm.realWorld}
+                </p>
+                <p className="mt-2.5 rounded-xl border border-[var(--color-border-subtle)] bg-[var(--color-surface-base)] px-3 py-2 text-xs leading-relaxed text-white/85">
+                  <span className="font-semibold" style={{ color: "var(--color-accent-primary)" }}>Example: </span>
+                  {activeTerm.example}
                 </p>
                 {selectedTerm ? (
                   <p className="mt-3 text-[10px] tracking-wide text-white/50">
