@@ -197,9 +197,10 @@
 }
 [data-theme="light-cream"] .spotlight-card::after {
   background: radial-gradient(
-    circle 210px at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(79, 70, 229, 0.045),
-    transparent 80%
+    circle 220px at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(79, 70, 229, 0.095),
+    rgba(14, 165, 233, 0.04) 40%,
+    transparent 75%
   );
 }
 [data-theme="light-cream"] .glass-shine::before {
@@ -462,7 +463,10 @@ body {
   backdrop-filter: blur(24px) saturate(1.4);
   -webkit-backdrop-filter: blur(24px) saturate(1.4);
   border: 1px solid var(--color-border-subtle);
-  transition: border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+  will-change: transform, box-shadow, border-color;
+  transition: border-color 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.14s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.14s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .glass-card:hover {
@@ -577,11 +581,11 @@ body {
   inset: 0;
   background: radial-gradient(
     circle 180px at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    rgba(255,255,255,0.04),
+    rgba(255,255,255,0.06),
     transparent 80%
   );
   opacity: 0;
-  transition: opacity 0.3s ease;
+  transition: opacity 0.14s ease-out;
   pointer-events: none;
   border-radius: inherit;
 }

@@ -84,9 +84,9 @@ function TypingHeadline({ words }: { words: string[] }) {
   return <span className="text-neon">{text}<span className="animate-pulse">|</span></span>;
 }
 
-const springCard = { type: "spring" as const, stiffness: 420, damping: 28 };
-const hoverCardFlex = { y: -8, scale: 1.02, rotateZ: -0.35, transition: springCard };
-const hoverPanelLift = { y: -5, transition: springCard };
+const springCard = { type: "spring" as const, stiffness: 720, damping: 30, mass: 0.5 };
+const hoverCardFlex = { y: -6, scale: 1.022, rotateZ: -0.25, transition: springCard };
+const hoverPanelLift = { y: -4, transition: springCard };
 
 const AI_STACK_ICONS: Record<
   AiStackIconKey,
@@ -173,8 +173,20 @@ export default function PortfolioShell() {
     .filter((project) => (view === "ai" ? project.type === "ai" : true))
     .sort((a, b) => Number(b.type === view) - Number(a.type === view));
 
+  const handleSpotlightMove = (e: React.MouseEvent<HTMLElement>) => {
+    const card = (e.target as HTMLElement | null)?.closest(".spotlight-card") as HTMLElement | null;
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
+    card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
+  };
+
   return (
-    <main ref={containerRef} className="relative overflow-x-clip bg-hero-gradient text-white">
+    <main
+      ref={containerRef}
+      onMouseMove={handleSpotlightMove}
+      className="relative overflow-x-clip bg-hero-gradient text-white"
+    >
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_55%_at_50%_-5%,rgba(56,224,245,0.06),transparent_58%)]" />
       {/* Scroll progress bar — gradient uses theme accent colors */}
       <motion.div
