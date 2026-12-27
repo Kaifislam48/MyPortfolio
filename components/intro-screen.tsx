@@ -350,10 +350,16 @@ export default function IntroScreen({ onEnter }: { onEnter?: () => void }) {
     } catch {
       // ignore storage restrictions
     }
+    if (!visible) return;
+
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
     const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA" || target.isContentEditable)) {
+        return;
+      }
       if (e.key === "Escape") {
         setSelectedTerm(null);
         setHoveredTerm(null);
@@ -370,7 +376,7 @@ export default function IntroScreen({ onEnter }: { onEnter?: () => void }) {
       document.body.style.overflow = previousOverflow;
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [handleEnter, selectedTerm]);
+  }, [handleEnter, selectedTerm, visible]);
 
   return (
     <AnimatePresence>
