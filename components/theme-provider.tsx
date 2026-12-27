@@ -12,7 +12,7 @@ export type ThemeName =
   | "sunset-gradient";
 
 export const THEMES: { name: ThemeName; label: string; color: string }[] = [
-  { name: "light-cream",     label: "Light Cream",     color: "#E8DFCF" },
+  { name: "light-cream",     label: "Crisp Ivory",     color: "#4F46E5" },
   { name: "midnight-blue",   label: "Midnight Blue",   color: "#38e0f5" },
   { name: "aurora",          label: "Aurora",          color: "#4ade80" },
   { name: "royal-purple",    label: "Royal Purple",    color: "#c084fc" },
@@ -36,7 +36,7 @@ export function useTheme() {
   return useContext(ThemeContext);
 }
 
-const THEME_STORAGE_KEY = "portfolio-theme-v2";
+const THEME_STORAGE_KEY = "portfolio-theme-v3";
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
   const [theme, setThemeState] = useState<ThemeName>("light-cream");

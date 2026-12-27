@@ -509,8 +509,8 @@ export default function PortfolioShell() {
                   initial={{ opacity: 0, y: 20, scale: 0.98 }}
                   whileInView={{ opacity: 1, y: 0, scale: 1 }}
                   exit={{ opacity: 0, y: -12, scale: 0.97 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: index * 0.08, duration: 0.45 }}
+                  viewport={{ once: true, amount: 0.1 }}
+                  transition={{ delay: index * 0.04, duration: 0.35 }}
                   whileHover={hoverCardFlex}
                   className="glass-card spotlight-card group rounded-2xl p-5"
                 >
@@ -561,8 +561,8 @@ export default function PortfolioShell() {
                   profile.border
                 )}
               >
-                <div className={cn("mb-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r px-3 py-1 text-xs text-white/90", profile.accent)}>
-                  <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/30 bg-black/30 text-[10px] font-semibold">
+                <div className={cn("profile-pill mb-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r px-3 py-1 text-xs font-medium text-white/90", profile.accent)}>
+                  <span className="profile-pill-logo inline-flex h-6 w-6 items-center justify-center rounded-full border border-white/30 bg-black/30 text-[10px] font-semibold">
                     {profile.logo}
                   </span>
                   {profile.platform}
@@ -662,16 +662,17 @@ export default function PortfolioShell() {
                 <Phone size={16} style={{ color: 'var(--color-accent-primary)' }} /> {personalInfo.phone}
               </a>
             </div>
-            <div className="mt-7 grid gap-3">
+            <div className="mt-7 flex flex-wrap gap-3">
               <a
                 href="/resumes/ResumeForSDERole.pdf"
                 target="_blank"
                 rel="noreferrer"
                 download
-                className="btn-accent rounded-xl px-4 py-3 text-center text-sm font-semibold text-black transition-all duration-300 hover:scale-[1.02] hover:shadow-glow-theme"
+                className="btn-accent inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-black transition-all duration-300 hover:scale-[1.02] hover:shadow-glow-theme"
                 style={{ background: 'linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary), var(--color-accent-tertiary))', backgroundSize: '200% auto', animation: 'gradient-shift 4s ease infinite' }}
               >
                 Download Resume
+                <Download size={15} />
               </a>
             </div>
           </motion.div>
