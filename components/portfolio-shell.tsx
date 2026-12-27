@@ -201,15 +201,24 @@ export default function PortfolioShell() {
         style={{ y: orbYSecondary, background: "radial-gradient(circle, var(--color-glow-secondary), transparent 70%)" }}
         className="pointer-events-none absolute -right-20 top-[30rem] h-80 w-80 rounded-full opacity-70 blur-3xl"
       />
-      <div className="pointer-events-none absolute inset-0 opacity-[0.04] [background-image:radial-gradient(rgba(200,240,255,0.9)_0.55px,transparent_0.55px)] [background-size:22px_22px]" />
-      <section className="mx-auto min-h-screen max-w-6xl px-4 pb-24 pt-8 sm:px-6 lg:px-8">
+      <div className="hero-grid-bg pointer-events-none fixed inset-0 opacity-60" />
+      <section className="mx-auto min-h-screen max-w-6xl px-4 pb-16 pt-6 sm:px-6 lg:px-8">
         <motion.nav
           initial={{ opacity: 0, y: -18 }}
           animate={{ opacity: 1, y: 0 }}
-          className="glass-nav mb-14 flex items-center justify-between rounded-2xl px-4 py-3 shadow-glow-theme"
+          className="glass-nav sticky top-4 z-40 mb-14 flex items-center justify-between gap-4 rounded-2xl px-4 py-2.5 shadow-glow-theme"
         >
-          <p className="gradient-text text-sm font-bold tracking-wide">{personalInfo.name}</p>
-          <div className="flex gap-2 rounded-full border border-white/15 bg-black/30 p-1">
+          <a href="#" className="gradient-text text-sm font-bold tracking-wide">
+            {personalInfo.name}
+          </a>
+          <div className="hidden items-center gap-6 text-xs font-medium text-white/70 md:flex">
+            <a href="#about" className="link-animated transition-colors hover:text-white">About</a>
+            <a href="#skills" className="link-animated transition-colors hover:text-white">Skills</a>
+            <a href="#projects" className="link-animated transition-colors hover:text-white">Projects</a>
+            <a href="#experience" className="link-animated transition-colors hover:text-white">Experience</a>
+            <a href="#contact" className="link-animated transition-colors hover:text-white">Contact</a>
+          </div>
+          <div className="flex gap-1.5 rounded-full border border-white/15 bg-black/30 p-1">
             <button
               className={cn(
                 "rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-300",
@@ -307,24 +316,26 @@ export default function PortfolioShell() {
         </section>
 
         <motion.section
+          id="about"
           initial={{ opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-90px" }}
           transition={{ duration: 0.55 }}
           whileHover={hoverPanelLift}
-          className="glass-card spotlight-card mt-24 rounded-3xl p-6 transition-all duration-300"
+          className="glass-card spotlight-card mt-24 scroll-mt-24 rounded-3xl p-6 transition-all duration-300"
         >
           <h2 className="mb-3 text-2xl font-bold"><span className="gradient-text">About Me</span></h2>
           <p className="max-w-4xl text-white/80 leading-relaxed">{activeProfile.about}</p>
         </motion.section>
 
         <motion.section
+          id="skills"
           initial={{ opacity: 0, y: 26 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-90px" }}
           transition={{ duration: 0.55 }}
           whileHover={hoverPanelLift}
-          className="glass-card mt-10 rounded-3xl p-6 transition-all duration-300"
+          className="glass-card mt-10 scroll-mt-24 rounded-3xl p-6 transition-all duration-300"
         >
           <div className="mb-6 flex items-center justify-between gap-4">
             <h2 className="text-2xl font-bold"><span className="gradient-text">Skills</span></h2>
@@ -528,7 +539,7 @@ export default function PortfolioShell() {
           </motion.div>
         </motion.section>
 
-        <section className="mt-24">
+        <section id="projects" className="mt-24 scroll-mt-24">
           <h2 className="mb-6 text-2xl font-bold"><span className="gradient-text">Projects</span></h2>
           <div className="grid gap-6 md:grid-cols-2">
             <AnimatePresence mode="popLayout">
@@ -648,7 +659,7 @@ export default function PortfolioShell() {
           </div>
         </section>
 
-        <section className="mt-24">
+        <section id="experience" className="mt-24 scroll-mt-24">
           <h2 className="mb-6 text-2xl font-bold"><span className="gradient-text">Experience &amp; Education</span></h2>
           <div className="space-y-4">
             {timeline.map((item) => (
@@ -672,10 +683,10 @@ export default function PortfolioShell() {
           </div>
         </section>
 
-        <section id="contact" className="mt-14 pb-24">
+        <section id="contact" className="mt-14 scroll-mt-24 pb-12">
           <motion.div
             whileHover={hoverPanelLift}
-            className="glass-shine glass-card spotlight-card rounded-3xl p-6 transition-all duration-300"
+            className="glass-shine glass-card spotlight-card rounded-3xl p-6 transition-all duration-300 sm:p-8"
           >
             <h2 className="mb-4 text-2xl font-bold"><span className="gradient-text">Let&apos;s Build Something Exceptional</span></h2>
             <p className="mb-5 text-sm text-white/75">
@@ -713,6 +724,15 @@ export default function PortfolioShell() {
             </div>
           </motion.div>
         </section>
+
+        <footer className="flex flex-col items-center justify-between gap-3 border-t border-white/12 pt-8 text-xs text-white/60 sm:flex-row">
+          <p>© {new Date().getFullYear()} {personalInfo.name} · {personalInfo.location}</p>
+          <div className="flex items-center gap-5">
+            <a href={personalInfo.github} target="_blank" rel="noreferrer" className="link-animated transition-colors hover:text-white">GitHub</a>
+            <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="link-animated transition-colors hover:text-white">LinkedIn</a>
+            <a href={`mailto:${personalInfo.email}`} className="link-animated transition-colors hover:text-white">Email</a>
+          </div>
+        </footer>
       </section>
     </main>
   );
