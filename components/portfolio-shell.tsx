@@ -125,16 +125,32 @@ export default function PortfolioShell() {
 
   useLayoutEffect(() => {
     if (typeof window === "undefined") return;
-    window.history.scrollRestoration = "manual";
-    const hash = window.location.hash;
-    if (hash) {
-      const id = hash.slice(1);
-      requestAnimationFrame(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: "auto", block: "start" });
-      });
-    } else {
-      window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
     }
+    const navEntries = performance.getEntriesByType?.("navigation") as PerformanceNavigationTiming[] | undefined;
+    const isReload = navEntries?.[0]?.type === "reload";
+
+    const forceTop = () => {
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" as ScrollBehavior });
+      document.documentElement.scrollTop = 0;
+      document.body.scrollTop = 0;
+    };
+
+    if (isReload || !window.location.hash) {
+      if (isReload && window.location.hash) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      }
+      forceTop();
+      requestAnimationFrame(forceTop);
+      const t = window.setTimeout(forceTop, 120);
+      return () => window.clearTimeout(t);
+    }
+
+    const id = window.location.hash.slice(1);
+    requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "auto", block: "start" });
+    });
   }, []);
 
   const { scrollYProgress } = useScroll({

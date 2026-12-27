@@ -17,7 +17,7 @@ export const profileViews: Record<
     title: "AI & ML Engineer",
     tagline: "Software Engineer specializing in Artificial Intelligence, Generative AI, and Full-Stack Development — building scalable, intelligent, and business-driven software solutions.",
     about:
-      "I am a Software Engineer specializing in Artificial Intelligence, Generative AI, and Full-Stack Development, with a strong focus on building scalable, intelligent, and business-driven software solutions. My expertise spans Large Language Models (LLMs), Small Language Models (SLMs), Retrieval-Augmented Generation (RAG), Agentic AI, multi-agent systems, Model Context Protocol (MCP), and A2A. I combine these capabilities with modern software engineering practices to design, develop, evaluate, and deploy reliable AI-powered applications. Through projects such as RenewGuard, DukaanOS AI, and RAGForge, I have gained hands-on experience in AI integration, workflow automation, backend engineering, and intelligent application development. My approach emphasizes technical excellence, system reliability, security, customer needs, and measurable business outcomes. Open to opportunities in Software Engineering, Applied AI Engineering, Full-Stack Development, AI Product Engineering, and Forward Deployed Engineering. Based in Bengaluru, India.",
+      "I am a Software Engineer specializing in Artificial Intelligence, Generative AI, and Full-Stack Development, with a strong focus on building scalable, intelligent, and business-driven software solutions. My expertise spans Large Language Models (LLMs), Small Language Models (SLMs), Retrieval-Augmented Generation (RAG), Agentic AI, multi-agent systems, Model Context Protocol (MCP), and A2A. I combine these capabilities with modern software engineering practices to design, develop, evaluate, and deploy reliable AI-powered applications. Through projects such as RenewGuard and DukaanOS AI, I have gained hands-on experience in AI integration, workflow automation, backend engineering, and intelligent application development. My approach emphasizes technical excellence, system reliability, security, customer needs, and measurable business outcomes. Open to opportunities in Software Engineering, Applied AI Engineering, Full-Stack Development, AI Product Engineering, and Forward Deployed Engineering. Based in Bengaluru, India.",
     typingWords: ["RAG pipelines", "Agentic AI & MCP", "Multi-agent systems", "AI evaluation"],
     focusLabel: "AI Engineer Profile",
     priorityCategories: ["Artificial Intelligence", "AI Frameworks", "Languages", "System Architecture", "Cloud & DevOps", "Core Skills"]
@@ -26,7 +26,7 @@ export const profileViews: Record<
     title: "Software Engineer",
     tagline: "Full-Stack & AI Software Engineer designing scalable, reliable, and business-driven systems from architecture to cloud deployment.",
     about:
-      "Software Engineer specializing in Full-Stack Development, Artificial Intelligence, and Generative AI. Experienced in delivering scalable applications with Python, C++, JavaScript, TypeScript, React.js, Node.js, FastAPI, and REST APIs — backed by strong foundations in system design, distributed systems, database architecture, and cloud deployment on Microsoft Azure with Docker, Kubernetes, and CI/CD. Through projects such as RenewGuard, DukaanOS AI, and RAGForge, I focus on technical excellence, system reliability, security, customer needs, and measurable business outcomes. Open to opportunities in Software Engineering, Applied AI Engineering, Full-Stack Development, AI Product Engineering, and Forward Deployed Engineering. Based in Bengaluru, India.",
+      "Software Engineer specializing in Full-Stack Development, Artificial Intelligence, and Generative AI. Experienced in delivering scalable applications with Python, C++, JavaScript, TypeScript, React.js, Node.js, FastAPI, and REST APIs — backed by strong foundations in system design, distributed systems, database architecture, and cloud deployment on Microsoft Azure with Docker, Kubernetes, and CI/CD. Through projects such as RenewGuard and DukaanOS AI, I focus on technical excellence, system reliability, security, customer needs, and measurable business outcomes. Open to opportunities in Software Engineering, Applied AI Engineering, Full-Stack Development, AI Product Engineering, and Forward Deployed Engineering. Based in Bengaluru, India.",
     typingWords: ["Distributed systems", "Scalable APIs", "AI-native products", "Cloud deployment"],
     focusLabel: "Software Engineer Profile",
     priorityCategories: ["Web Development", "System Architecture", "Languages", "Cloud & DevOps", "Databases", "Artificial Intelligence", "AI Frameworks", "Core Skills"]
@@ -154,36 +154,6 @@ export const projects = [
     demo: ""
   },
   {
-    title: "RAGForge",
-    type: "ai",
-    description:
-      "Hands-on Retrieval-Augmented Generation (RAG) and AI evaluation workflow built for reliable knowledge grounding, backend orchestration, and intelligent application development.",
-    stack:
-      "Python, RAG, LLMs, LangChain, Embeddings, Vector Databases, FastAPI, AI Evaluation",
-    github: "",
-    demo: ""
-  },
-  {
-    title: "TalentPilot AI",
-    type: "ai",
-    description:
-      "AI SaaS platform for resume analysis, ATS scoring, semantic job matching, and real-time interview simulation with LLMs.",
-    stack:
-      "MERN, Socket.io, spaCy, PyMuPDF, Sentence Transformers, FAISS, Ollama, Docker, Prometheus",
-    github: "https://github.com/Kaifislam48/TalentPilot-AI-Intelligent-Career-Acceleration-Platform",
-    demo: ""
-  },
-  {
-    title: "FlowMind AI",
-    type: "ai",
-    description:
-      "Autonomous AI agent for business operations — automates lead analytics, CRM workflows, and data-driven decision-making with intelligent pipeline orchestration.",
-    stack:
-      "Node.js, Express, MongoDB, Gemini AI, Docker, GitHub Actions, REST APIs",
-    github: "https://github.com/Kaifislam48/FlowMind-AI-Autonomous-Business-Operations-Agent",
-    demo: ""
-  },
-  {
     title: "InterviewIQ",
     type: "software",
     description:
@@ -191,16 +161,6 @@ export const projects = [
     stack:
       "MERN, Gemini AI, JWT, Helmet, Docker, Node.js VM Sandbox, Mongoose, GitHub Actions, Vercel, Render",
     github: "https://github.com/Kaifislam48/InterviewIQ-AI-Powered-Technical-Assessment-Interview-Intelligence-Platform",
-    demo: ""
-  },
-  {
-    title: "ShopSense AI",
-    type: "software",
-    description:
-      "Built AI-powered e-commerce platform with personalized recommendations, image search, and chatbot assistant using collaborative filtering + embeddings and LLM integrations (Ollama / Hugging Face).",
-    stack:
-      "JavaScript, Python, MERN, Redux Toolkit, Tailwind CSS, JWT, OAuth, scikit-learn, pandas, TensorFlow, Ollama, Redis, Nginx, Stripe, AWS, Vercel, MongoDB Atlas, Prometheus, Grafana, Jest",
-    github: "https://github.com/Kaifislam48/ShopSense-AI-Intelligent-Commerce-Recommendation-Platform",
     demo: ""
   },
   {
