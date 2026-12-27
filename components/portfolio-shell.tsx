@@ -11,8 +11,10 @@ import {
   Bot,
   Box,
   Briefcase,
+  Check,
   Cloud,
   Code,
+  Copy,
   Cpu,
   Download,
   ExternalLink,
@@ -123,8 +125,20 @@ const UI_UX_ICONS = {
 
 export default function PortfolioShell() {
   const [view, setView] = useState<PortfolioView>("ai");
+  const [projectFilter, setProjectFilter] = useState<"all" | "ai" | "software">("all");
+  const [copiedEmail, setCopiedEmail] = useState(false);
   const [showTop, setShowTop] = useState(false);
   const containerRef = useRef<HTMLElement>(null);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(personalInfo.email);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // fallback silently if clipboard API unavailable
+    }
+  };
 
   useEffect(() => {
     const onScroll = () => setShowTop(window.scrollY > 420);
@@ -179,8 +193,10 @@ export default function PortfolioShell() {
   const activeSkills = skills
     .filter((group) => activeProfile.priorityCategories.includes(group.category))
     .sort((a, b) => activeProfile.priorityCategories.indexOf(a.category) - activeProfile.priorityCategories.indexOf(b.category));
+  const aiProjectCount = projects.filter((p) => p.type === "ai").length;
+  const softwareProjectCount = projects.filter((p) => p.type === "software").length;
   const filteredProjects = [...projects]
-    .filter((project) => (view === "ai" ? project.type === "ai" : true))
+    .filter((project) => (projectFilter === "all" ? true : project.type === projectFilter))
     .sort((a, b) => Number(b.type === view) - Number(a.type === view));
 
   const activeTiltCardRef = useRef<HTMLElement | null>(null);
@@ -597,7 +613,30 @@ export default function PortfolioShell() {
         </motion.section>
 
         <section id="projects" className="mt-24 scroll-mt-24">
-          <h2 className="mb-6 text-2xl font-bold"><span className="gradient-text">Projects</span></h2>
+          <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+            <h2 className="text-2xl font-bold"><span className="gradient-text">Projects</span></h2>
+            <div className="flex flex-wrap gap-1.5 rounded-full border border-white/15 bg-black/30 p-1">
+              {[
+                { key: "all" as const, label: `All (${projects.length})` },
+                { key: "ai" as const, label: `AI & ML (${aiProjectCount})` },
+                { key: "software" as const, label: `Software + AI (${softwareProjectCount})` }
+              ].map((chip) => (
+                <button
+                  key={chip.key}
+                  type="button"
+                  onClick={() => setProjectFilter(chip.key)}
+                  className={cn(
+                    "rounded-full px-3.5 py-1 text-xs font-semibold transition-all duration-200",
+                    projectFilter === chip.key
+                      ? "btn-accent bg-gradient-to-r from-[var(--color-accent-primary)] to-[var(--color-accent-secondary)] text-black shadow-glow-accent"
+                      : "text-white/60 hover:text-white"
+                  )}
+                >
+                  {chip.label}
+                </button>
+              ))}
+            </div>
+          </div>
           <div className="grid gap-6 md:grid-cols-2">
             <AnimatePresence mode="popLayout">
               {filteredProjects.map((project, index) => (
@@ -753,9 +792,27 @@ export default function PortfolioShell() {
               <p className="flex items-center gap-2 text-white/80">
                 <MapPin size={16} style={{ color: 'var(--color-accent-primary)' }} /> {personalInfo.location}
               </p>
-              <a href={`mailto:${personalInfo.email}`} className="link-animated flex items-center gap-2 text-white/80 transition-colors duration-300 hover:text-white">
-                <Mail size={16} style={{ color: 'var(--color-accent-primary)' }} /> {personalInfo.email}
-              </a>
+              <div className="flex flex-wrap items-center gap-3">
+                <a href={`mailto:${personalInfo.email}`} className="link-animated flex items-center gap-2 text-white/80 transition-colors duration-300 hover:text-white">
+                  <Mail size={16} style={{ color: 'var(--color-accent-primary)' }} /> {personalInfo.email}
+                </a>
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  aria-label="Copy email address"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-border-subtle)] bg-[var(--color-surface-base)] px-2.5 py-1 text-[11px] font-medium text-white/75 transition-all duration-150 hover:border-[var(--color-border-hover)] hover:text-white"
+                >
+                  {copiedEmail ? (
+                    <>
+                      <Check size={12} className="text-emerald-500" /> Copied
+                    </>
+                  ) : (
+                    <>
+                      <Copy size={12} style={{ color: "var(--color-accent-primary)" }} /> Copy
+                    </>
+                  )}
+                </button>
+              </div>
               <a href={personalInfo.linkedin} target="_blank" rel="noreferrer" className="link-animated flex items-center gap-2 text-white/80 transition-colors duration-300 hover:text-white">
                 <Globe size={16} style={{ color: 'var(--color-accent-primary)' }} /> LinkedIn
               </a>
