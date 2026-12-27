@@ -131,8 +131,19 @@ export default function PortfolioShell() {
   const [projectFilter, setProjectFilter] = useState<"all" | "ai" | "software">("all");
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [flippedTool, setFlippedTool] = useState<string | null>(null);
-  const [activeSkill, setActiveSkill] = useState<{ name: string; category: string } | null>(null);
+  const [activeSkill, setActiveSkill] = useState<{ name: string; category: string; x: number; y: number } | null>(null);
   const [showTop, setShowTop] = useState(false);
+
+  const getSkillCardPos = (el: HTMLElement) => {
+    const rect = el.getBoundingClientRect();
+    const cardW = Math.min(360, window.innerWidth - 32);
+    const cardH = 190;
+    const rawX = rect.left + rect.width / 2 - cardW / 2;
+    const x = Math.max(16, Math.min(window.innerWidth - cardW - 16, rawX));
+    const showAbove = rect.bottom + cardH + 14 > window.innerHeight;
+    const y = showAbove ? Math.max(16, rect.top - cardH - 10) : rect.bottom + 10;
+    return { x, y };
+  };
   const containerRef = useRef<HTMLElement>(null);
 
   const handleCopyEmail = async () => {
@@ -146,7 +157,10 @@ export default function PortfolioShell() {
   };
 
   useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > 420);
+    const onScroll = () => {
+      setShowTop(window.scrollY > 420);
+      setActiveSkill(null);
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
     return () => window.removeEventListener("scroll", onScroll);
@@ -441,10 +455,18 @@ export default function PortfolioShell() {
                       <button
                         key={item}
                         type="button"
-                        onMouseEnter={() => setActiveSkill({ name: item, category: group.category })}
-                        onClick={() =>
-                          setActiveSkill((curr) => (curr?.name === item ? null : { name: item, category: group.category }))
-                        }
+                        onMouseEnter={(e) => {
+                          const pos = getSkillCardPos(e.currentTarget);
+                          setActiveSkill({ name: item, category: group.category, ...pos });
+                        }}
+                        onMouseLeave={() => setActiveSkill((curr) => (curr?.name === item ? null : curr))}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          const pos = getSkillCardPos(e.currentTarget);
+                          setActiveSkill((curr) =>
+                            curr?.name === item ? null : { name: item, category: group.category, ...pos }
+                          );
+                        }}
                         className={cn(
                           "rounded-full border px-3 py-1.5 text-xs font-medium transition-all duration-150 hover:-translate-y-0.5",
                           isActive
@@ -461,68 +483,70 @@ export default function PortfolioShell() {
               </motion.div>
             ))}
           </div>
-
-          <AnimatePresence>
-            {activeSkill ? (
-              <motion.div
-                key={activeSkill.name}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: 6 }}
-                transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-5 rounded-2xl border p-4 sm:p-5"
-                style={{
-                  background: "var(--color-surface-base)",
-                  borderColor: "var(--color-border-hover)"
-                }}
-              >
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <span
-                      className="inline-block rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
-                      style={{
-                        background: "var(--color-glow-primary)",
-                        color: "var(--color-accent-primary)"
-                      }}
-                    >
-                      {activeSkill.category}
-                    </span>
-                    <h3 className="mt-1.5 text-base font-bold text-white">{activeSkill.name}</h3>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => setActiveSkill(null)}
-                    aria-label="Close skill details"
-                    className="rounded-lg border border-[var(--color-border-subtle)] p-1 text-white/60 transition hover:text-white"
-                  >
-                    <X size={14} />
-                  </button>
-                </div>
-                {SKILL_INSIGHTS[activeSkill.name] ? (
-                  <div className="mt-3 grid gap-3 text-xs leading-relaxed sm:grid-cols-2 sm:text-sm">
-                    <p className="text-white/80">
-                      <span className="font-semibold text-white">What it is: </span>
-                      {SKILL_INSIGHTS[activeSkill.name].what}
-                    </p>
-                    <p
-                      className="border-l-2 pl-3 text-white/85"
-                      style={{ borderColor: "var(--color-accent-primary)" }}
-                    >
-                      <span className="font-semibold" style={{ color: "var(--color-accent-primary)" }}>
-                        Business impact:{" "}
-                      </span>
-                      {SKILL_INSIGHTS[activeSkill.name].impact}
-                    </p>
-                  </div>
-                ) : (
-                  <p className="mt-2 text-xs leading-relaxed text-white/75 sm:text-sm">
-                    Core hands-on capability in <span className="font-semibold text-white">{activeSkill.category}</span> applied across production software, AI engineering, and analytics projects.
-                  </p>
-                )}
-              </motion.div>
-            ) : null}
-          </AnimatePresence>
         </motion.section>
+
+        <AnimatePresence>
+          {activeSkill ? (
+            <motion.aside
+              key={activeSkill.name}
+              initial={{ opacity: 0, y: 8, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 6, scale: 0.96 }}
+              transition={{ duration: 0.14, ease: [0.22, 1, 0.36, 1] }}
+              onClick={(e) => e.stopPropagation()}
+              className="glass-card pointer-events-auto fixed z-[60] w-[min(360px,calc(100%-2rem))] rounded-2xl p-4 text-left shadow-glow-theme"
+              style={{
+                left: activeSkill.x,
+                top: activeSkill.y,
+                borderColor: "var(--color-border-hover)"
+              }}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <span
+                    className="inline-block rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider"
+                    style={{
+                      background: "var(--color-glow-primary)",
+                      color: "var(--color-accent-primary)"
+                    }}
+                  >
+                    {activeSkill.category}
+                  </span>
+                  <h3 className="mt-1 text-sm font-bold text-white">{activeSkill.name}</h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveSkill(null)}
+                  aria-label="Close skill details"
+                  className="rounded-lg border border-[var(--color-border-subtle)] p-1 text-white/60 transition hover:text-white"
+                >
+                  <X size={13} />
+                </button>
+              </div>
+              {SKILL_INSIGHTS[activeSkill.name] ? (
+                <div className="mt-2.5 space-y-2 text-xs leading-relaxed">
+                  <p className="text-white/80">
+                    <span className="font-semibold text-white">What it is: </span>
+                    {SKILL_INSIGHTS[activeSkill.name].what}
+                  </p>
+                  <p
+                    className="border-l-2 pl-2.5 text-white/85"
+                    style={{ borderColor: "var(--color-accent-primary)" }}
+                  >
+                    <span className="font-semibold" style={{ color: "var(--color-accent-primary)" }}>
+                      Business impact:{" "}
+                    </span>
+                    {SKILL_INSIGHTS[activeSkill.name].impact}
+                  </p>
+                </div>
+              ) : (
+                <p className="mt-2 text-xs leading-relaxed text-white/75">
+                  Core hands-on capability in <span className="font-semibold text-white">{activeSkill.category}</span> applied across production software, AI engineering, and analytics projects.
+                </p>
+              )}
+            </motion.aside>
+          ) : null}
+        </AnimatePresence>
 
         <motion.section
           initial={{ opacity: 0, y: 28 }}
