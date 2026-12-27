@@ -6,6 +6,40 @@ import { useCallback, useEffect, useState } from "react";
 
 const INTRO_SESSION_KEY = "mr-kaif-intro-entered";
 
+const FALLING_TERMS: {
+  text: string;
+  left: string;
+  duration: string;
+  delay: string;
+  size: number;
+  opacity: number;
+}[] = [
+  { text: "LLMs", left: "4%", duration: "13s", delay: "-1s", size: 12, opacity: 0.34 },
+  { text: "RAG", left: "9%", duration: "15s", delay: "-7s", size: 13, opacity: 0.3 },
+  { text: "Agentic AI", left: "14%", duration: "17s", delay: "-4s", size: 12, opacity: 0.32 },
+  { text: "MCP", left: "20%", duration: "12s", delay: "-9s", size: 11, opacity: 0.28 },
+  { text: "Transformers", left: "26%", duration: "18s", delay: "-2s", size: 11, opacity: 0.26 },
+  { text: "Multi-Agent Systems", left: "7%", duration: "20s", delay: "-11s", size: 11, opacity: 0.25 },
+  { text: "Embeddings", left: "17%", duration: "14s", delay: "-12s", size: 12, opacity: 0.3 },
+  { text: "AI Evaluation", left: "3%", duration: "16s", delay: "-6s", size: 11, opacity: 0.27 },
+  { text: "LangGraph", left: "23%", duration: "15s", delay: "-5s", size: 12, opacity: 0.3 },
+  { text: "Research", left: "12%", duration: "19s", delay: "-14s", size: 12, opacity: 0.28 },
+  { text: "System Design", left: "72%", duration: "16s", delay: "-3s", size: 12, opacity: 0.3 },
+  { text: "Distributed Systems", left: "78%", duration: "19s", delay: "-10s", size: 11, opacity: 0.25 },
+  { text: "FastAPI", left: "84%", duration: "13s", delay: "-6s", size: 12, opacity: 0.32 },
+  { text: "TypeScript", left: "90%", duration: "15s", delay: "-1s", size: 12, opacity: 0.3 },
+  { text: "Kubernetes", left: "75%", duration: "17s", delay: "-8s", size: 11, opacity: 0.26 },
+  { text: "PyTorch", left: "81%", duration: "14s", delay: "-12s", size: 12, opacity: 0.31 },
+  { text: "Vector Search", left: "88%", duration: "18s", delay: "-5s", size: 11, opacity: 0.28 },
+  { text: "SLMs", left: "94%", duration: "12s", delay: "-9s", size: 12, opacity: 0.3 },
+  { text: "Azure AI", left: "70%", duration: "15s", delay: "-13s", size: 11, opacity: 0.27 },
+  { text: "PostgreSQL", left: "86%", duration: "16s", delay: "-15s", size: 11, opacity: 0.25 },
+  { text: "A2A Protocol", left: "34%", duration: "17s", delay: "-8s", size: 11, opacity: 0.22 },
+  { text: "Docker", left: "44%", duration: "15s", delay: "-3s", size: 11, opacity: 0.2 },
+  { text: "REST APIs", left: "56%", duration: "14s", delay: "-10s", size: 11, opacity: 0.2 },
+  { text: "CI/CD", left: "64%", duration: "16s", delay: "-6s", size: 11, opacity: 0.22 }
+];
+
 export default function IntroScreen({ onEnter }: { onEnter?: () => void }) {
   const [visible, setVisible] = useState(true);
 
@@ -61,6 +95,32 @@ export default function IntroScreen({ onEnter }: { onEnter?: () => void }) {
           aria-label="Kaif Islam"
         >
           <div className="hero-grid-bg pointer-events-none absolute inset-0 opacity-75" />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 overflow-hidden"
+          >
+            {FALLING_TERMS.map((term) => (
+              <span
+                key={term.text}
+                style={{
+                  position: "absolute",
+                  top: 0,
+                  left: term.left,
+                  fontSize: term.size,
+                  fontFamily: "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+                  letterSpacing: "0.06em",
+                  color: "var(--color-accent-primary)",
+                  opacity: 0,
+                  whiteSpace: "nowrap",
+                  willChange: "transform, opacity",
+                  animation: `tech-rain-fall ${term.duration} linear ${term.delay} infinite`,
+                  filter: `opacity(${term.opacity})`
+                }}
+              >
+                {term.text}
+              </span>
+            ))}
+          </div>
           <div
             className="pointer-events-none absolute h-[480px] w-[480px] rounded-full blur-3xl"
             style={{ background: "radial-gradient(circle, var(--color-glow-primary), transparent 68%)" }}

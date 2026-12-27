@@ -691,6 +691,23 @@ body {
   50%       { box-shadow: 0 0 0 8px rgba(0,0,0,0); }
 }
 
+@keyframes tech-rain-fall {
+  0% {
+    transform: translate3d(0, -12vh, 0);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  88% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0, 112vh, 0);
+    opacity: 0;
+  }
+}
+
 /* ============================================================
    REDUCED MOTION (disable ALL animations)
    ============================================================ */
