@@ -101,9 +101,9 @@ const FALLING_TERMS: FallingTerm[] = [
     category: "Reliability",
     definition: "Systematic testing of accuracy, groundedness, latency, safety, and regressions for LLM applications.",
     realWorld: "Prevents broken prompts and hallucinations from reaching customers in production releases.",
-    left: "3%",
+    left: "2%",
     duration: "29s",
-    delay: "-11s",
+    delay: "-3s",
     size: 13,
     opacity: 0.48
   },
@@ -287,10 +287,22 @@ const FALLING_TERMS: FallingTerm[] = [
 
 export default function IntroScreen({ onEnter }: { onEnter?: () => void }) {
   const [visible, setVisible] = useState(true);
-  const [hoveredTerm, setHoveredTerm] = useState<FallingTerm | null>(null);
-  const [selectedTerm, setSelectedTerm] = useState<FallingTerm | null>(null);
+  const [hoveredTerm, setHoveredTerm] = useState<{ term: FallingTerm; x: number; y: number } | null>(null);
+  const [selectedTerm, setSelectedTerm] = useState<{ term: FallingTerm; x: number; y: number } | null>(null);
 
-  const activeTerm = selectedTerm ?? hoveredTerm;
+  const active = selectedTerm ?? hoveredTerm;
+  const activeTerm = active?.term ?? null;
+
+  const getAnchoredPos = (el: HTMLElement) => {
+    const rect = el.getBoundingClientRect();
+    const cardW = Math.min(360, window.innerWidth - 32);
+    const cardH = 200;
+    const rawX = rect.left + rect.width / 2 - cardW / 2;
+    const x = Math.max(16, Math.min(window.innerWidth - cardW - 16, rawX));
+    const showAbove = rect.bottom + cardH + 16 > window.innerHeight;
+    const y = showAbove ? Math.max(16, rect.top - cardH - 12) : rect.bottom + 12;
+    return { x, y };
+  };
 
   const handleEnter = useCallback(() => {
     try {
@@ -359,22 +371,25 @@ export default function IntroScreen({ onEnter }: { onEnter?: () => void }) {
             className="pointer-events-none absolute inset-0 overflow-hidden"
           >
             {FALLING_TERMS.map((term) => {
-              const isPaused = selectedTerm !== null || hoveredTerm?.text === term.text;
-              const isSelected = selectedTerm?.text === term.text;
-              const isHovered = hoveredTerm?.text === term.text;
+              const isPaused = selectedTerm !== null || hoveredTerm?.term.text === term.text;
+              const isSelected = selectedTerm?.term.text === term.text;
+              const isHovered = hoveredTerm?.term.text === term.text;
               return (
                 <button
                   key={term.text}
                   type="button"
-                  onMouseEnter={() => setHoveredTerm(term)}
+                  onMouseEnter={(e) => {
+                    const pos = getAnchoredPos(e.currentTarget);
+                    setHoveredTerm({ term, ...pos });
+                  }}
                   onMouseLeave={() =>
-                    setHoveredTerm((curr) => (curr?.text === term.text ? null : curr))
+                    setHoveredTerm((curr) => (curr?.term.text === term.text ? null : curr))
                   }
                   onClick={(e) => {
                     e.stopPropagation();
-                    setSelectedTerm((curr) => (curr?.text === term.text ? null : term));
+                    const pos = getAnchoredPos(e.currentTarget);
+                    setSelectedTerm((curr) => (curr?.term.text === term.text ? null : { term, ...pos }));
                   }}
-                  title={`Click to learn about ${term.text}`}
                   style={{
                     position: "absolute",
                     top: 0,
@@ -471,18 +486,22 @@ export default function IntroScreen({ onEnter }: { onEnter?: () => void }) {
             </p>
           </motion.div>
 
-          {/* Pop-up inspector card on hover / click */}
+          {/* Pop-up inspector card anchored right at the hovered / clicked term */}
           <AnimatePresence>
-            {activeTerm ? (
+            {active && activeTerm ? (
               <motion.aside
                 key={activeTerm.text}
-                initial={{ opacity: 0, y: 18, scale: 0.96 }}
+                initial={{ opacity: 0, y: 10, scale: 0.96 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
-                exit={{ opacity: 0, y: 12, scale: 0.96 }}
-                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                exit={{ opacity: 0, y: 6, scale: 0.96 }}
+                transition={{ duration: 0.16, ease: [0.22, 1, 0.36, 1] }}
                 onClick={(e) => e.stopPropagation()}
-                className="glass-card fixed bottom-6 left-1/2 z-30 w-[calc(100%-2rem)] max-w-md -translate-x-1/2 rounded-2xl p-5 text-left shadow-glow-theme"
-                style={{ borderColor: "var(--color-border-hover)" }}
+                className="glass-card fixed z-30 w-[min(360px,calc(100%-2rem))] rounded-2xl p-5 text-left shadow-glow-theme"
+                style={{
+                  left: active.x,
+                  top: active.y,
+                  borderColor: "var(--color-border-hover)"
+                }}
               >
                 <div className="flex items-start justify-between gap-3">
                   <div>
