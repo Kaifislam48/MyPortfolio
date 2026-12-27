@@ -15,7 +15,7 @@ export const profileViews: Record<
 > = {
   ai: {
     title: "AI & ML Engineer",
-    tagline: "Software Engineer specializing in Artificial Intelligence, Generative AI, and Full-Stack Development — building scalable, intelligent, and business-driven software solutions.",
+    tagline: "I build practical AI and full-stack software that helps businesses work smarter and scale reliably.",
     about:
       "I am a Software Engineer specializing in Artificial Intelligence, Generative AI, and Full-Stack Development, with a strong focus on building scalable, intelligent, and business-driven software solutions. My expertise spans Large Language Models (LLMs), Small Language Models (SLMs), Retrieval-Augmented Generation (RAG), Agentic AI, multi-agent systems, Model Context Protocol (MCP), and A2A. I combine these capabilities with modern software engineering practices to design, develop, evaluate, and deploy reliable AI-powered applications. Through projects such as RenewGuard and DukaanOS AI, I have gained hands-on experience in AI integration, workflow automation, backend engineering, and intelligent application development. My approach emphasizes technical excellence, system reliability, security, customer needs, and measurable business outcomes. Open to opportunities in Software Engineering, Applied AI Engineering, Full-Stack Development, AI Product Engineering, and Forward Deployed Engineering. Based in Bengaluru, India.",
     typingWords: ["RAG pipelines", "Agentic AI & MCP", "Multi-agent systems", "AI evaluation"],
