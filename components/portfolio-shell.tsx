@@ -5,6 +5,7 @@ import Link from "next/link";
 import { AnimatePresence, motion, useScroll, useSpring, useTransform } from "framer-motion";
 import {
   ArrowRight,
+  ArrowUp,
   Award,
   BookOpen,
   Bot,
@@ -122,7 +123,15 @@ const UI_UX_ICONS = {
 
 export default function PortfolioShell() {
   const [view, setView] = useState<PortfolioView>("ai");
+  const [showTop, setShowTop] = useState(false);
   const containerRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > 420);
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useLayoutEffect(() => {
     if (typeof window === "undefined") return;
@@ -340,6 +349,27 @@ export default function PortfolioShell() {
               </div>
             </motion.div>
           </motion.div>
+        </section>
+
+        <section className="mt-16 grid grid-cols-2 gap-4 sm:grid-cols-4">
+          {[
+            { value: `${projects.length}+`, label: "Shipped Projects" },
+            { value: `${certifications.length}`, label: "Verified Certifications" },
+            { value: "650+", label: "DSA Problems Solved" },
+            { value: "FDE / AI", label: "Target Roles" }
+          ].map((stat, i) => (
+            <motion.div
+              key={stat.label}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: i * 0.05 }}
+              className="glass-card spotlight-card rounded-2xl px-5 py-4 text-center"
+            >
+              <p className="gradient-text text-2xl font-extrabold tabular-nums sm:text-3xl">{stat.value}</p>
+              <p className="mt-1 text-xs font-medium text-white/65">{stat.label}</p>
+            </motion.div>
+          ))}
         </section>
 
         <motion.section
@@ -761,6 +791,24 @@ export default function PortfolioShell() {
           </div>
         </footer>
       </section>
+
+      <AnimatePresence>
+        {showTop ? (
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, y: 12, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: 12, scale: 0.9 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+            aria-label="Back to top"
+            className="glass-nav fixed bottom-6 left-6 z-50 flex h-11 w-11 items-center justify-center rounded-full shadow-glow-theme transition-transform duration-150 hover:scale-110"
+            style={{ color: "var(--color-accent-primary)" }}
+          >
+            <ArrowUp size={18} />
+          </motion.button>
+        ) : null}
+      </AnimatePresence>
     </main>
   );
 }
