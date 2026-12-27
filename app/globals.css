@@ -405,6 +405,11 @@ body {
   color: var(--color-on-accent, #ffffff);
 }
 
+input::placeholder {
+  color: var(--color-text-secondary);
+  opacity: 0.72;
+}
+
 .glass-shine {
   position: relative;
   overflow: hidden;

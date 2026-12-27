@@ -23,7 +23,9 @@ interface PaletteItem {
   group: "Actions" | "Navigate" | "Projects" | "Skills";
   subtitle: string;
   icon: "action" | "nav" | "project" | "skill";
-  onSelect: () => void;
+  href?: string;
+  scrollToId?: string;
+  onAction?: () => void;
 }
 
 export default function CommandPalette({
@@ -49,7 +51,7 @@ export default function CommandPalette({
         group: "Actions",
         subtitle: "KaifIslam_AIEngineerResume.pdf",
         icon: "action",
-        onSelect: () => window.open("/resumes/KaifIslam_AIEngineerResume.pdf", "_blank", "noreferrer")
+        href: "/resumes/KaifIslam_AIEngineerResume.pdf"
       },
       {
         id: "action-copy-email",
@@ -57,7 +59,7 @@ export default function CommandPalette({
         group: "Actions",
         subtitle: personalInfo.email,
         icon: "action",
-        onSelect: onCopyEmail
+        onAction: onCopyEmail
       },
       {
         id: "action-view-ai",
@@ -65,7 +67,10 @@ export default function CommandPalette({
         group: "Actions",
         subtitle: "Prioritize AI, RAG, Agents & MCP",
         icon: "action",
-        onSelect: () => onSwitchView("ai")
+        onAction: () => {
+          onSwitchView("ai");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
       },
       {
         id: "action-view-software",
@@ -73,7 +78,10 @@ export default function CommandPalette({
         group: "Actions",
         subtitle: "Prioritize Full-Stack, APIs & Cloud",
         icon: "action",
-        onSelect: () => onSwitchView("software")
+        onAction: () => {
+          onSwitchView("software");
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
       },
       {
         id: "action-github",
@@ -81,7 +89,7 @@ export default function CommandPalette({
         group: "Actions",
         subtitle: "github.com/Kaifislam48",
         icon: "action",
-        onSelect: () => window.open(personalInfo.github, "_blank", "noreferrer")
+        href: personalInfo.github
       },
       {
         id: "action-linkedin",
@@ -89,16 +97,16 @@ export default function CommandPalette({
         group: "Actions",
         subtitle: "linkedin.com/in/kaifislam49",
         icon: "action",
-        onSelect: () => window.open(personalInfo.linkedin, "_blank", "noreferrer")
+        href: personalInfo.linkedin
       }
     ];
 
     const nav: PaletteItem[] = [
-      { id: "nav-about", label: "About Me", group: "Navigate", subtitle: "Jump to bio section", icon: "nav", onSelect: () => document.getElementById("about")?.scrollIntoView({ behavior: "smooth" }) },
-      { id: "nav-skills", label: "Skills", group: "Navigate", subtitle: "Interactive technical skills", icon: "nav", onSelect: () => document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" }) },
-      { id: "nav-projects", label: "Projects", group: "Navigate", subtitle: "AI, Full-Stack & BI showcase", icon: "nav", onSelect: () => document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" }) },
-      { id: "nav-experience", label: "Experience & Education", group: "Navigate", subtitle: "Career timeline & degree", icon: "nav", onSelect: () => document.getElementById("experience")?.scrollIntoView({ behavior: "smooth" }) },
-      { id: "nav-contact", label: "Contact", group: "Navigate", subtitle: "Get in touch · Bengaluru, India", icon: "nav", onSelect: () => document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" }) }
+      { id: "nav-about", label: "About Me", group: "Navigate", subtitle: "Jump to bio section", icon: "nav", scrollToId: "about" },
+      { id: "nav-skills", label: "Skills", group: "Navigate", subtitle: "Interactive technical skills", icon: "nav", scrollToId: "skills" },
+      { id: "nav-projects", label: "Projects", group: "Navigate", subtitle: "AI, Full-Stack & BI showcase", icon: "nav", scrollToId: "projects" },
+      { id: "nav-experience", label: "Experience & Education", group: "Navigate", subtitle: "Career timeline & degree", icon: "nav", scrollToId: "experience" },
+      { id: "nav-contact", label: "Contact", group: "Navigate", subtitle: "Get in touch · Bengaluru, India", icon: "nav", scrollToId: "contact" }
     ];
 
     const projectItems: PaletteItem[] = projects.map((p) => ({
@@ -107,13 +115,8 @@ export default function CommandPalette({
       group: "Projects",
       subtitle: p.stack,
       icon: "project",
-      onSelect: () => {
-        if (p.github) {
-          window.open(p.github, "_blank", "noreferrer");
-        } else {
-          document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
-        }
-      }
+      href: p.github || undefined,
+      scrollToId: p.github ? undefined : "projects"
     }));
 
     const skillItems: PaletteItem[] = skills.flatMap((group) =>
@@ -123,7 +126,7 @@ export default function CommandPalette({
         group: "Skills",
         subtitle: SKILL_INSIGHTS[item]?.impact ?? group.category,
         icon: "skill",
-        onSelect: () => document.getElementById("skills")?.scrollIntoView({ behavior: "smooth" })
+        scrollToId: "skills"
       }))
     );
 
@@ -143,6 +146,30 @@ export default function CommandPalette({
       .slice(0, 14);
   }, [items, query]);
 
+  const executeItem = (item: PaletteItem) => {
+    onClose();
+    if (item.href) {
+      const a = document.createElement("a");
+      a.href = item.href;
+      a.target = "_blank";
+      a.rel = "noreferrer";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      return;
+    }
+    if (item.scrollToId) {
+      const targetId = item.scrollToId;
+      window.setTimeout(() => {
+        document.getElementById(targetId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 60);
+      return;
+    }
+    if (item.onAction) {
+      item.onAction();
+    }
+  };
+
   useEffect(() => {
     setSelectedIndex(0);
   }, [query, open]);
@@ -150,6 +177,8 @@ export default function CommandPalette({
   useEffect(() => {
     if (!open) return;
     setQuery("");
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
     const timer = window.setTimeout(() => inputRef.current?.focus(), 20);
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -163,15 +192,16 @@ export default function CommandPalette({
         setSelectedIndex((idx) => (filtered.length ? (idx - 1 + filtered.length) % filtered.length : 0));
       } else if (e.key === "Enter" && filtered[selectedIndex]) {
         e.preventDefault();
-        filtered[selectedIndex].onSelect();
-        onClose();
+        executeItem(filtered[selectedIndex]);
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
+      document.body.style.overflow = prevOverflow;
       window.clearTimeout(timer);
       window.removeEventListener("keydown", onKeyDown);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, filtered, selectedIndex, onClose]);
 
   const renderIcon = (item: PaletteItem) => {
@@ -193,7 +223,7 @@ export default function CommandPalette({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.15 }}
           onClick={onClose}
-          className="fixed inset-0 z-[120] flex items-start justify-center bg-black/35 px-4 pt-[12vh] backdrop-blur-sm"
+          className="fixed inset-0 z-[120] flex items-start justify-center bg-black/40 px-4 pt-[12vh] backdrop-blur-sm"
           role="dialog"
           aria-modal="true"
           aria-label="Quick command palette"
@@ -205,9 +235,15 @@ export default function CommandPalette({
             transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
             className="glass-card w-full max-w-xl overflow-hidden rounded-2xl shadow-glow-theme-lg"
-            style={{ borderColor: "var(--color-border-hover)" }}
+            style={{
+              borderColor: "var(--color-border-hover)",
+              background: "var(--color-surface-card)"
+            }}
           >
-            <div className="flex items-center gap-3 border-b border-[var(--color-border-subtle)] px-4 py-3.5">
+            <div
+              className="flex items-center gap-3 border-b px-4 py-3.5"
+              style={{ borderColor: "var(--color-border-subtle)" }}
+            >
               <Search size={17} style={{ color: "var(--color-accent-primary)" }} />
               <input
                 ref={inputRef}
@@ -215,13 +251,18 @@ export default function CommandPalette({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Search projects, skills, actions, or jump to a section..."
-                className="w-full bg-transparent text-sm text-white placeholder:text-white/50 focus:outline-none"
+                className="w-full bg-transparent text-sm focus:outline-none"
+                style={{ color: "var(--color-text-primary)" }}
               />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close search"
-                className="rounded-lg border border-[var(--color-border-subtle)] p-1 text-white/60 transition hover:text-white"
+                className="rounded-lg border p-1 transition hover:opacity-100"
+                style={{
+                  borderColor: "var(--color-border-subtle)",
+                  color: "var(--color-text-secondary)"
+                }}
               >
                 <X size={14} />
               </button>
@@ -229,7 +270,10 @@ export default function CommandPalette({
 
             <div className="max-h-[55vh] overflow-y-auto p-2">
               {filtered.length === 0 ? (
-                <p className="px-4 py-10 text-center text-sm text-white/60">
+                <p
+                  className="px-4 py-10 text-center text-sm"
+                  style={{ color: "var(--color-text-secondary)" }}
+                >
                   No matches found for &ldquo;{query}&rdquo;.
                 </p>
               ) : (
@@ -241,18 +285,19 @@ export default function CommandPalette({
                         <button
                           type="button"
                           onMouseEnter={() => setSelectedIndex(idx)}
-                          onClick={() => {
-                            item.onSelect();
-                            onClose();
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            executeItem(item);
                           }}
-                          className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors"
+                          className="flex w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-colors"
                           style={{
                             background: isSelected ? "var(--color-glow-primary)" : "transparent"
                           }}
                         >
                           <span
-                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[var(--color-border-subtle)]"
+                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border"
                             style={{
+                              borderColor: "var(--color-border-subtle)",
                               color: isSelected ? "var(--color-accent-primary)" : "var(--color-text-secondary)",
                               background: "var(--color-surface-base)"
                             }}
@@ -260,10 +305,27 @@ export default function CommandPalette({
                             {renderIcon(item)}
                           </span>
                           <div className="min-w-0 flex-1">
-                            <p className="truncate text-sm font-medium text-white">{item.label}</p>
-                            <p className="truncate text-xs text-white/60">{item.subtitle}</p>
+                            <p
+                              className="truncate text-sm font-medium"
+                              style={{ color: "var(--color-text-primary)" }}
+                            >
+                              {item.label}
+                            </p>
+                            <p
+                              className="truncate text-xs"
+                              style={{ color: "var(--color-text-secondary)" }}
+                            >
+                              {item.subtitle}
+                            </p>
                           </div>
-                          <span className="hidden rounded-full border border-[var(--color-border-subtle)] px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-white/55 sm:inline-block">
+                          <span
+                            className="hidden rounded-full border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider sm:inline-block"
+                            style={{
+                              borderColor: "var(--color-border-subtle)",
+                              color: "var(--color-text-secondary)",
+                              background: "var(--color-surface-base)"
+                            }}
+                          >
                             {item.group}
                           </span>
                           {isSelected ? (
@@ -277,9 +339,18 @@ export default function CommandPalette({
               )}
             </div>
 
-            <div className="flex items-center justify-between border-t border-[var(--color-border-subtle)] px-4 py-2 text-[11px] text-white/55">
+            <div
+              className="flex items-center justify-between border-t px-4 py-2 text-[11px]"
+              style={{
+                borderColor: "var(--color-border-subtle)",
+                color: "var(--color-text-secondary)"
+              }}
+            >
               <span>Use ↑ ↓ to navigate · Enter to select</span>
-              <span className="rounded border border-[var(--color-border-subtle)] px-1.5 py-0.5 font-mono text-[10px]">
+              <span
+                className="rounded border px-1.5 py-0.5 font-mono text-[10px]"
+                style={{ borderColor: "var(--color-border-subtle)" }}
+              >
                 Esc
               </span>
             </div>
