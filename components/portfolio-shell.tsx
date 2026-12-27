@@ -55,6 +55,7 @@ import {
   type AiStackIconKey
 } from "@/constants/data";
 import { cn } from "@/utils/cn";
+import { AI_TOOL_DETAILS } from "@/constants/tool-details";
 import IntroScreen from "./intro-screen";
 
 function TypingHeadline({ words }: { words: string[] }) {
@@ -127,6 +128,7 @@ export default function PortfolioShell() {
   const [view, setView] = useState<PortfolioView>("ai");
   const [projectFilter, setProjectFilter] = useState<"all" | "ai" | "software">("all");
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [flippedTool, setFlippedTool] = useState<string | null>(null);
   const [showTop, setShowTop] = useState(false);
   const containerRef = useRef<HTMLElement>(null);
 
@@ -484,37 +486,85 @@ export default function PortfolioShell() {
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                   {category.tools.map((tool, i) => {
                     const Icon = AI_STACK_ICONS[tool.icon];
+                    const detail = AI_TOOL_DETAILS[tool.name];
+                    const isFlipped = flippedTool === tool.name;
                     return (
-                      <motion.article
+                      <motion.div
                         key={tool.name}
                         initial={{ opacity: 0, y: 14 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        transition={{ duration: 0.4, delay: i * 0.05 }}
-                        whileHover={hoverCardFlex}
-                        className="glass-card spotlight-card group relative overflow-hidden rounded-2xl p-5"
+                        transition={{ duration: 0.35, delay: i * 0.04 }}
+                        onClick={() => setFlippedTool((curr) => (curr === tool.name ? null : tool.name))}
+                        className={cn("flip-card min-h-[205px] cursor-pointer select-none", isFlipped && "is-flipped")}
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`${tool.name} details — hover or click to flip`}
+                        onKeyDown={(e) => {
+                          if (e.key === "Enter" || e.key === " ") {
+                            e.preventDefault();
+                            setFlippedTool((curr) => (curr === tool.name ? null : tool.name));
+                          }
+                        }}
                       >
-                        <div
-                          aria-hidden
-                          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-                          style={{
-                            background:
-                              "radial-gradient(ellipse 90% 80% at 50% -20%, var(--color-glow-primary), transparent 55%), radial-gradient(ellipse 70% 60% at 100% 100%, var(--color-glow-secondary), transparent 50%)"
-                          }}
-                        />
-                        <div className="relative flex gap-4">
-                          <div
-                            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ring-1 ring-white/15 transition-all duration-300 group-hover:scale-110"
-                            style={{ background: 'linear-gradient(135deg, var(--color-glow-primary), var(--color-glow-secondary))', color: 'var(--color-accent-primary)' }}
+                        <div className="flip-card-inner">
+                          {/* Front face */}
+                          <article className="flip-card-face glass-card flex h-full flex-col justify-between rounded-2xl p-5">
+                            <div className="flex gap-4">
+                              <div
+                                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ring-1 ring-white/15"
+                                style={{
+                                  background: "linear-gradient(135deg, var(--color-glow-primary), var(--color-glow-secondary))",
+                                  color: "var(--color-accent-primary)"
+                                }}
+                              >
+                                <Icon size={22} strokeWidth={1.75} />
+                              </div>
+                              <div className="min-w-0 flex-1">
+                                <h4 className="font-semibold text-white">{tool.name}</h4>
+                                <p className="mt-1.5 text-sm leading-snug text-white/65">{tool.purpose}</p>
+                              </div>
+                            </div>
+                            <p
+                              className="mt-4 flex items-center justify-between border-t border-[var(--color-border-subtle)] pt-3 text-[11px] font-medium"
+                              style={{ color: "var(--color-accent-primary)" }}
+                            >
+                              <span>Hover or click to explore</span>
+                              <ArrowRight size={13} />
+                            </p>
+                          </article>
+
+                          {/* Back face */}
+                          <article
+                            className="flip-card-face flip-card-back glass-card flex h-full flex-col justify-between rounded-2xl p-5"
+                            style={{ borderColor: "var(--color-border-hover)" }}
                           >
-                            <Icon size={22} strokeWidth={1.75} />
-                          </div>
-                          <div className="min-w-0 flex-1">
-                            <h4 className="font-semibold text-white">{tool.name}</h4>
-                            <p className="mt-1.5 text-sm leading-snug text-white/65">{tool.purpose}</p>
-                          </div>
+                            <div className="space-y-2 text-xs leading-relaxed">
+                              <h4 className="text-sm font-bold" style={{ color: "var(--color-accent-primary)" }}>
+                                {tool.name}
+                              </h4>
+                              {detail ? (
+                                <>
+                                  <p className="text-white/80">
+                                    <span className="font-semibold text-white">What: </span>
+                                    {detail.what}
+                                  </p>
+                                  <p className="text-white/75">
+                                    <span className="font-semibold text-white">Where: </span>
+                                    {detail.where}
+                                  </p>
+                                  <p className="border-l-2 pl-2.5 text-white/85" style={{ borderColor: "var(--color-accent-primary)" }}>
+                                    <span className="font-semibold" style={{ color: "var(--color-accent-primary)" }}>Solves: </span>
+                                    {detail.businessProblem}
+                                  </p>
+                                </>
+                              ) : (
+                                <p className="text-white/75">{tool.purpose}</p>
+                              )}
+                            </div>
+                          </article>
                         </div>
-                      </motion.article>
+                      </motion.div>
                     );
                   })}
                 </div>
