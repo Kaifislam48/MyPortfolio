@@ -262,7 +262,7 @@ export default function PortfolioShell() {
                   className="btn-accent group inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[var(--color-accent-secondary)] via-[var(--color-accent-tertiary)] to-[var(--color-accent-primary)] px-4 py-2.5 text-sm font-semibold text-black shadow-glow-theme transition-all duration-300 hover:scale-[1.02] hover:shadow-glow-theme-lg"
                   style={{ backgroundSize: '200% auto', animation: 'gradient-shift 4s ease infinite' }}
                 >
-                  Download Resume
+                  Resume
                   <Download size={15} className="transition group-hover:translate-y-0.5" />
                 </a>
               </motion.div>
@@ -707,7 +707,7 @@ export default function PortfolioShell() {
                 className="btn-accent inline-flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-semibold text-black transition-all duration-300 hover:scale-[1.02] hover:shadow-glow-theme"
                 style={{ background: 'linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary), var(--color-accent-tertiary))', backgroundSize: '200% auto', animation: 'gradient-shift 4s ease infinite' }}
               >
-                Download Resume
+                Resume
                 <Download size={15} />
               </a>
             </div>
