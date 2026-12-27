@@ -58,6 +58,7 @@ import {
 import { cn } from "@/utils/cn";
 import { AI_TOOL_DETAILS } from "@/constants/tool-details";
 import { SKILL_INSIGHTS } from "@/constants/skill-insights";
+import CommandPalette from "./command-palette";
 import IntroScreen from "./intro-screen";
 
 function TypingHeadline({ words }: { words: string[] }) {
@@ -132,7 +133,19 @@ export default function PortfolioShell() {
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [flippedTool, setFlippedTool] = useState<string | null>(null);
   const [activeSkill, setActiveSkill] = useState<{ name: string; category: string; x: number; y: number } | null>(null);
+  const [paletteOpen, setPaletteOpen] = useState(false);
   const [showTop, setShowTop] = useState(false);
+
+  useEffect(() => {
+    const onShortcut = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setPaletteOpen((curr) => !curr);
+      }
+    };
+    window.addEventListener("keydown", onShortcut);
+    return () => window.removeEventListener("keydown", onShortcut);
+  }, []);
 
   const getSkillCardPos = (el: HTMLElement) => {
     const rect = el.getBoundingClientRect();
@@ -258,6 +271,12 @@ export default function PortfolioShell() {
       className="relative overflow-x-clip bg-hero-gradient text-white"
     >
       <IntroScreen />
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onSwitchView={setView}
+        onCopyEmail={handleCopyEmail}
+      />
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_90%_55%_at_50%_-5%,rgba(56,224,245,0.06),transparent_58%)]" />
       {/* Scroll progress bar — gradient uses theme accent colors */}
       <motion.div
@@ -289,7 +308,18 @@ export default function PortfolioShell() {
             <a href="#experience" className="link-animated transition-colors hover:text-white">Experience</a>
             <a href="#contact" className="link-animated transition-colors hover:text-white">Contact</a>
           </div>
-          <div className="flex gap-1.5 rounded-full border border-white/15 bg-black/30 p-1">
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setPaletteOpen(true)}
+              aria-label="Open quick search"
+              className="hidden items-center gap-1.5 rounded-full border border-white/15 bg-black/30 px-3 py-1.5 text-[11px] font-medium text-white/70 transition-all duration-150 hover:border-[var(--color-border-hover)] hover:text-white sm:inline-flex"
+            >
+              <Search size={12} style={{ color: "var(--color-accent-primary)" }} />
+              <span>Search</span>
+              <kbd className="rounded border border-white/15 px-1 font-mono text-[9px] text-white/55">Ctrl K</kbd>
+            </button>
+            <div className="flex gap-1.5 rounded-full border border-white/15 bg-black/30 p-1">
             <button
               className={cn(
                 "rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-300",
@@ -312,6 +342,7 @@ export default function PortfolioShell() {
             >
               Software Engineer
             </button>
+          </div>
           </div>
         </motion.nav>
 
