@@ -22,6 +22,7 @@ import {
   Image as LucideImage,
   Layers,
   Mail,
+  MapPin,
   Mic,
   Music,
   NotebookPen,
@@ -529,16 +530,18 @@ export default function PortfolioShell() {
                   <h3 className="text-lg font-semibold">{project.title}</h3>
                   <p className="mt-2 text-sm text-white/75">{project.description}</p>
                   <p className="mt-3 text-xs text-cyan-200/85">{project.stack}</p>
-                  <div className="mt-4 flex gap-3">
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="link-animated inline-flex items-center gap-2 text-sm text-white/75 transition-all duration-300 hover:text-white"
-                    >
-                      <Globe size={14} className="transition-transform duration-300 group-hover:scale-110" style={{ color: 'var(--color-accent-primary)' }} /> GitHub
-                    </a>
-                  </div>
+                  {project.github ? (
+                    <div className="mt-4 flex gap-3">
+                      <a
+                        href={project.github}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="link-animated inline-flex items-center gap-2 text-sm text-white/75 transition-all duration-300 hover:text-white"
+                      >
+                        <Globe size={14} className="transition-transform duration-300 group-hover:scale-110" style={{ color: 'var(--color-accent-primary)' }} /> GitHub
+                      </a>
+                    </div>
+                  ) : null}
                 </motion.article>
               ))}
             </AnimatePresence>
@@ -602,14 +605,16 @@ export default function PortfolioShell() {
                 </p>
                 <h3 className="text-base font-semibold">{certificate.title}</h3>
                 <p className="mt-1 text-sm text-white/70">{certificate.issuer}</p>
-                <a
-                  href={certificate.link}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="link-animated mt-4 inline-flex items-center gap-2 text-sm text-white/75 transition hover:text-white"
-                >
-                  <Globe size={14} style={{ color: 'var(--color-accent-primary)' }} /> View Certificate
-                </a>
+                {certificate.link ? (
+                  <a
+                    href={certificate.link}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="link-animated mt-4 inline-flex items-center gap-2 text-sm text-white/75 transition hover:text-white"
+                  >
+                    <Globe size={14} style={{ color: 'var(--color-accent-primary)' }} /> View Certificate
+                  </a>
+                ) : null}
               </motion.article>
             ))}
           </div>
@@ -646,9 +651,12 @@ export default function PortfolioShell() {
           >
             <h2 className="mb-4 text-2xl font-bold"><span className="gradient-text">Let&apos;s Build Something Exceptional</span></h2>
             <p className="mb-5 text-sm text-white/75">
-              Open to AI engineering, full-stack development, and collaborative product opportunities.
+              Open to opportunities in Software Engineering, Applied AI Engineering, Full-Stack Development, AI Product Engineering, and Forward Deployed Engineering.
             </p>
             <div className="space-y-3 text-sm">
+              <p className="flex items-center gap-2 text-white/80">
+                <MapPin size={16} style={{ color: 'var(--color-accent-primary)' }} /> {personalInfo.location}
+              </p>
               <a href={`mailto:${personalInfo.email}`} className="link-animated flex items-center gap-2 text-white/80 transition-colors duration-300 hover:text-white">
                 <Mail size={16} style={{ color: 'var(--color-accent-primary)' }} /> {personalInfo.email}
               </a>

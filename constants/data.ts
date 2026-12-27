@@ -4,6 +4,7 @@ export const personalInfo = {
   name: "Kaif Islam",
   email: "kaifislam48@gmail.com",
   phone: "7061210070",
+  location: "Bengaluru, India",
   github: "https://github.com/Kaifislam48",
   linkedin: "https://www.linkedin.com/in/kaifislam49/"
 };
@@ -14,44 +15,39 @@ export const profileViews: Record<
 > = {
   ai: {
     title: "AI & ML Engineer",
-    tagline: "I design and deploy intelligent systems powered by NLP, Computer Vision, and Generative AI.",
+    tagline: "Software Engineer specializing in Artificial Intelligence, Generative AI, and Full-Stack Development — building scalable, intelligent, and business-driven software solutions.",
     about:
-      "AI & ML Engineer focused on building intelligent, scalable solutions using Machine Learning, Deep Learning, NLP, Computer Vision, and Generative AI. Experienced in transforming data into production-ready AI systems that solve real-world challenges and create measurable impact.",
-    typingWords: ["LLM workflows", "NLP pipelines", "Computer Vision", "Intelligent automation"],
+      "I am a Software Engineer specializing in Artificial Intelligence, Generative AI, and Full-Stack Development, with a strong focus on building scalable, intelligent, and business-driven software solutions. My expertise spans Large Language Models (LLMs), Small Language Models (SLMs), Retrieval-Augmented Generation (RAG), Agentic AI, multi-agent systems, Model Context Protocol (MCP), and A2A. I combine these capabilities with modern software engineering practices to design, develop, evaluate, and deploy reliable AI-powered applications. Through projects such as RenewGuard, DukaanOS AI, and RAGForge, I have gained hands-on experience in AI integration, workflow automation, backend engineering, and intelligent application development. My approach emphasizes technical excellence, system reliability, security, customer needs, and measurable business outcomes. Open to opportunities in Software Engineering, Applied AI Engineering, Full-Stack Development, AI Product Engineering, and Forward Deployed Engineering. Based in Bengaluru, India.",
+    typingWords: ["RAG pipelines", "Agentic AI & MCP", "Multi-agent systems", "AI evaluation"],
     focusLabel: "AI Engineer Profile",
-    priorityCategories: ["Data Science & ML", "AI / Advanced Systems", "Languages", "Tools / Platforms", "Core Skills"]
+    priorityCategories: ["Artificial Intelligence", "AI Frameworks", "Languages", "System Architecture", "Cloud & DevOps", "Core Skills"]
   },
   software: {
     title: "Software Engineer",
-    tagline: "I design and deploy full-stack products with scalable architecture, clean APIs, and polished user experiences.",
+    tagline: "Full-Stack & AI Software Engineer designing scalable, reliable, and business-driven systems from architecture to cloud deployment.",
     about:
-      "Software Engineer with a strong focus on Full Stack Web Development using the MERN stack. Experienced in designing and delivering scalable applications with React, Node.js, Express, and MongoDB, while integrating AI capabilities where they add product value.",
-    typingWords: ["MERN architecture", "Scalable APIs", "SaaS products", "Production systems"],
+      "Software Engineer specializing in Full-Stack Development, Artificial Intelligence, and Generative AI. Experienced in delivering scalable applications with Python, C++, JavaScript, TypeScript, React.js, Node.js, FastAPI, and REST APIs — backed by strong foundations in system design, distributed systems, database architecture, and cloud deployment on Microsoft Azure with Docker, Kubernetes, and CI/CD. Through projects such as RenewGuard, DukaanOS AI, and RAGForge, I focus on technical excellence, system reliability, security, customer needs, and measurable business outcomes. Open to opportunities in Software Engineering, Applied AI Engineering, Full-Stack Development, AI Product Engineering, and Forward Deployed Engineering. Based in Bengaluru, India.",
+    typingWords: ["Distributed systems", "Scalable APIs", "AI-native products", "Cloud deployment"],
     focusLabel: "Software Engineer Profile",
-    priorityCategories: ["Web Development", "Databases", "Languages", "Tools / Platforms", "Core Skills", "AI / Advanced Systems"]
+    priorityCategories: ["Web Development", "System Architecture", "Languages", "Cloud & DevOps", "Databases", "Artificial Intelligence", "AI Frameworks", "Core Skills"]
   }
 };
 
 export const skills = [
   {
-    category: "Languages",
-    items: ["Python", "C++", "JavaScript", "Java", "Kotlin", "SQL"]
-  },
-  {
-    category: "Databases",
-    items: ["MongoDB", "MySQL"]
-  },
-  {
-    category: "Web Development",
-    items: ["React.js", "Node.js", "Flask", "FastAPI", "REST APIs", "HTML", "CSS", "Streamlit", "Express.js"]
-  },
-  {
-    category: "Data Science & ML",
+    category: "Artificial Intelligence",
     items: [
-      "Machine Learning",
-      "Deep Learning (CNNs, RNNs, LSTM)",
       "Generative AI",
       "Large Language Models (LLMs)",
+      "Small Language Models (SLMs)",
+      "Retrieval-Augmented Generation (RAG)",
+      "Agentic AI",
+      "Multi-Agent Systems",
+      "Model Context Protocol (MCP)",
+      "Agent2Agent (A2A)",
+      "AI Evaluation",
+      "Machine Learning",
+      "Deep Learning (CNNs, RNNs, LSTM)",
       "NLP",
       "Computer Vision",
       "TensorFlow",
@@ -59,29 +55,59 @@ export const skills = [
       "Scikit-learn",
       "Pandas",
       "NumPy",
-      "OpenCV"
-    ]
-  },
-  {
-    category: "AI / Advanced Systems",
-    items: [
+      "OpenCV",
       "Vector Search (FAISS)",
       "Embeddings (Sentence Transformers)",
-      "Recommendation Systems",
-      "AI Chatbots",
-      "Resume Parsing (spaCy, PyMuPDF)",
       "Semantic Search"
     ]
   },
   {
-    category: "Tools / Platforms",
+    category: "AI Frameworks",
     items: [
+      "LangChain",
+      "LangGraph",
+      "Google ADK",
+      "LlamaIndex",
+      "Ollama",
+      "AI Chatbots",
+      "Recommendation Systems",
+      "Resume Parsing (spaCy, PyMuPDF)"
+    ]
+  },
+  {
+    category: "Languages",
+    items: ["Python", "C++", "JavaScript", "TypeScript", "Java", "Kotlin", "SQL"]
+  },
+  {
+    category: "Web Development",
+    items: ["React.js", "Next.js", "Node.js", "Express.js", "FastAPI", "Flask", "REST APIs", "HTML", "CSS", "Streamlit"]
+  },
+  {
+    category: "System Architecture",
+    items: [
+      "System Design",
+      "Distributed Systems",
+      "Database Architecture",
+      "API Development",
+      "Microservices",
+      "Reliability & Security"
+    ]
+  },
+  {
+    category: "Databases",
+    items: ["PostgreSQL", "MongoDB", "MySQL", "Redis"]
+  },
+  {
+    category: "Cloud & DevOps",
+    items: [
+      "Microsoft Azure",
+      "Docker",
+      "Kubernetes",
+      "CI/CD",
+      "GitHub Actions",
       "Git",
       "GitHub",
-      "Docker",
-      "CI/CD (GitHub Actions)",
       "Nginx",
-      "Redis",
       "Prometheus",
       "Grafana",
       "Sentry",
@@ -101,12 +127,42 @@ export const skills = [
       "API Integration",
       "Unit Testing (Jest)",
       "Agile Methodology",
-      "System Design Basics"
+      "Product Innovation"
     ]
   }
 ] as const;
 
 export const projects = [
+  {
+    title: "RenewGuard",
+    type: "ai",
+    description:
+      "AI-assisted contract and renewal intelligence platform integrating Claude LLM via Model Context Protocol (MCP) for structured contract extraction, renewal tracking, financial risk assessment, human-in-the-loop review, and audit trails.",
+    stack:
+      "Claude AI, MCP, React.js, TypeScript, Hono, REST APIs, Cloudflare Workers, D1, Zod, Vitest",
+    github: "",
+    demo: ""
+  },
+  {
+    title: "DukaanOS AI",
+    type: "ai",
+    description:
+      "Multilingual voice-first Generative AI financial assistant MVP enabling credit recording, repayments, and balance inquiries in Hindi, Hinglish, and English with local LLM inference, human-in-the-loop confirmation, and transactional PostgreSQL guarantees.",
+    stack:
+      "Python, FastAPI, Qwen2.5:3B, Ollama, React.js, PostgreSQL, Pydantic, SQLAlchemy, Nginx, Docker",
+    github: "",
+    demo: ""
+  },
+  {
+    title: "RAGForge",
+    type: "ai",
+    description:
+      "Hands-on Retrieval-Augmented Generation (RAG) and AI evaluation workflow built for reliable knowledge grounding, backend orchestration, and intelligent application development.",
+    stack:
+      "Python, RAG, LLMs, LangChain, Embeddings, Vector Databases, FastAPI, AI Evaluation",
+    github: "",
+    demo: ""
+  },
   {
     title: "TalentPilot AI",
     type: "ai",
@@ -190,7 +246,13 @@ export const timeline = [
 
 export const certifications = [
   {
-    title: "Oracle Cloud Infrastructure Generative AI",
+    title: "Microsoft Certified: Azure AI Engineer Associate",
+    issuer: "Microsoft",
+    date: "Jun 2026",
+    link: ""
+  },
+  {
+    title: "Oracle Cloud Infrastructure Generative AI Professional",
     issuer: "Oracle",
     date: "Jun 2025 - Oct 2025",
     link: "https://drive.google.com/file/d/1DoDqjBLiCG_kjI3cdrpKEW1kZLpCzfIx/view"
