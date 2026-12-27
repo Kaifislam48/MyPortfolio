@@ -171,15 +171,20 @@ export default function CommandPalette({
   };
 
   useEffect(() => {
-    setSelectedIndex(0);
-  }, [query, open]);
-
-  useEffect(() => {
     if (!open) return;
     setQuery("");
+    setSelectedIndex(0);
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
     const timer = window.setTimeout(() => inputRef.current?.focus(), 20);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.clearTimeout(timer);
+    };
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         e.preventDefault();
@@ -196,11 +201,7 @@ export default function CommandPalette({
       }
     };
     window.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.clearTimeout(timer);
-      window.removeEventListener("keydown", onKeyDown);
-    };
+    return () => window.removeEventListener("keydown", onKeyDown);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, filtered, selectedIndex, onClose]);
 
