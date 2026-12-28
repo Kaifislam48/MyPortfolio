@@ -363,7 +363,12 @@ export default function PortfolioShell() {
             >
               <Search size={12} style={{ color: "var(--color-accent-primary)" }} />
               <span>Search</span>
-              <kbd className="rounded border border-white/15 px-1 font-mono text-[9px] text-white/55">Ctrl K</kbd>
+              <kbd
+                className="rounded border px-1 font-mono text-[9px]"
+                style={{ borderColor: "var(--color-border-subtle)", color: "var(--color-text-secondary)" }}
+              >
+                Ctrl K
+              </kbd>
             </button>
             <div className="flex gap-1.5 rounded-full border border-white/15 bg-black/30 p-1">
             <button
@@ -468,7 +473,7 @@ export default function PortfolioShell() {
             { value: `${projects.length}+`, label: "Shipped Projects" },
             { value: `${certifications.length}`, label: "Verified Certifications" },
             { value: "650+", label: "DSA Problems Solved" },
-            { value: "FDE / AI", label: "Target Roles" }
+            { value: "FDE", label: "Forward Deployed Engineer" }
           ].map((stat, i) => (
             <motion.div
               key={stat.label}
