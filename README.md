@@ -20,7 +20,7 @@ Personal portfolio of **Kaif Islam** — a Software Engineer specializing in **A
 - **8-Theme Dynamic System** — Launches in **Crisp Ivory & Royal Indigo** (clean light editorial aesthetic) with 7 additional dark themes (*Midnight Blue, Aurora, Royal Purple, Ocean, Emerald Night, Cyber Neon, Sunset*), persisted via `localStorage`.
 - **Responsive Card Interactions** — High-stiffness spring hover physics (`stiffness: 720, damping: 30, mass: 0.5`), fast `0.14s` border/shadow transitions, and a delegated zero-rerender cursor-follow spotlight (`--mouse-x` / `--mouse-y`).
 - **Ambient Motion & Accessibility** — Subtle animated aurora blobs, floating particles, desktop-only cursor glow, scroll progress bar, keyboard-friendly navigation, and full `prefers-reduced-motion` support.
-- **Reliable UX Details** — Reload-safe scroll-to-top handling, direct `tel:` / `mailto:` actions, and one-click PDF resume download (`KaifIslam_AIEngineerResume.pdf`).
+- **Reliable UX Details** — Reload-safe scroll-to-top handling, direct `tel:` / `mailto:` actions, and one-click PDF resume download (`Kaif_Islam_FDE_Resume.pdf`).
 - **SEO Ready** — Configured with `metadataBase`, `robots.txt`, and `sitemap.xml` via Next.js App Router.
 
 ---
@@ -85,7 +85,7 @@ Portfolio/
 │   ├── assets/
 │   │   └── Profile.jpeg         # Hero profile portrait
 │   └── resumes/
-│       └── KaifIslam_AIEngineerResume.pdf
+│       └── Kaif_Islam_FDE_Resume.pdf
 ├── utils/
 │   └── cn.ts                    # Conditional className helper
 ├── next.config.ts
@@ -142,7 +142,7 @@ All portfolio content is centralized in [`constants/data.ts`](constants/data.ts)
 - **Experience & Education**: `timeline`
 
 To update the downloadable resume or profile photo, replace the files in:
-- `public/resumes/KaifIslam_AIEngineerResume.pdf`
+- `public/resumes/Kaif_Islam_FDE_Resume.pdf`
 - `public/assets/Profile.jpeg`
 
 ---

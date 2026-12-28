@@ -49,9 +49,9 @@ export default function CommandPalette({
         id: "action-resume",
         label: "Open Resume PDF",
         group: "Actions",
-        subtitle: "KaifIslam_AIEngineerResume.pdf",
+        subtitle: "Kaif_Islam_FDE_Resume.pdf",
         icon: "action",
-        href: "/resumes/KaifIslam_AIEngineerResume.pdf"
+        href: "/resumes/Kaif_Islam_FDE_Resume.pdf"
       },
       {
         id: "action-copy-email",
